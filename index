@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西洋哲学史 知識度診断テスト（全216名）</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --primary: #1e293b;
+    --primary-light: #334155;
+    --accent: #b45309;
+    --accent-bg: #fef3c7;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --c0: #94a3b8;
+    --c1: #3b82f6;
+    --c2: #10b981;
+    --c3: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 720px;
+    padding: 20px 16px 48px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.03em;
+  }
+  header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .hidden { display: none !important; }
+
+  /* Start Screen */
+  .section-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 520px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+  .mode-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn:hover { border-color: #94a3b8; }
+  .mode-btn.selected {
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+  .mode-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mode-badge {
+    font-size: 0.75rem;
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .mode-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+  .order-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .order-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-light);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .order-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+  .scoring-guide {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    margin-bottom: 24px;
+  }
+  .scoring-guide ul {
+    list-style: none;
+    margin-top: 6px;
+  }
+  .scoring-guide li {
+    margin-bottom: 4px;
+    color: var(--primary-light);
+  }
+  .primary-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .primary-btn:hover { background: var(--primary-light); }
+
+  /* Quiz Screen */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .nav-btns { display: flex; gap: 8px; }
+  .small-btn {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    color: var(--primary-light);
+    cursor: pointer;
+  }
+  .small-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: var(--primary-light);
+  }
+  .tag-rank {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+  .q-body {
+    text-align: center;
+    padding: 12px 0 24px;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .q-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .q-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .choice-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .choice-btn:hover {
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+  .choice-btn.flash {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    transform: scale(0.99);
+  }
+  .choice-btn.flash .choice-desc,
+  .choice-btn.flash .pt-badge { color: #e2e8f0; border-color: #64748b; }
+  .pt-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .choice-text { flex: 1; }
+  .choice-main { font-size: 0.96rem; font-weight: 700; display: block; }
+  .choice-desc { font-size: 0.78rem; color: var(--text-muted); display: block; }
+  .key-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 14px;
+  }
+  @media (max-width: 600px) { .key-hint { display: none; } }
+
+  /* Result Screen */
+  .result-hero {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .result-course {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .result-rank-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 6px 0;
+  }
+  .result-score {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .result-score span {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .result-comment {
+    font-size: 0.88rem;
+    color: var(--primary-light);
+    margin-top: 10px;
+    background: #f8fafc;
+    padding: 12px 14px;
+    border-radius: 8px;
+    text-align: left;
+  }
+  .breakdown-section {
+    margin-bottom: 24px;
+  }
+  .breakdown-section h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .bar-row {
+    margin-bottom: 10px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  .bar-fill.high { background: #059669; }
+  .bar-fill.low { background: #d97706; }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .secondary-btn {
+    padding: 12px;
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .secondary-btn:hover { background: #f8fafc; }
+
+  /* Review List */
+  .review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .filter-tab {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 99px;
+    cursor: pointer;
+    color: var(--primary-light);
+    font-weight: 600;
+  }
+  .filter-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .review-name {
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+  .review-orig {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: block;
+  }
+  .ans-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .ans-0 { background: var(--c0); }
+  .ans-1 { background: var(--c1); }
+  .ans-2 { background: var(--c2); }
+  .ans-3 { background: var(--c3); }
+  .review-detail {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.82rem;
+    color: var(--primary-light);
+  }
+  .review-detail div { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>西洋哲学史 知識度診断テスト</h1>
+    <p>院試出題頻度基準（A〜Eランク）対応・全216名データベース</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="card">
+    <span class="section-label">1. コースを選択</span>
+    <div class="mode-grid">
+      <button type="button" class="mode-btn selected" data-mode="basic" onclick="selectMode('basic')">
+        <div class="mode-title">基礎編 <span class="mode-badge" id="basic-count">81問</span></div>
+        <div class="mode-desc">A（超頻出）・B（頻出）ランクのみ。哲学史の骨格をサクッと診断（目安：1〜2分）</div>
+      </button>
+      <button type="button" class="mode-btn" data-mode="full" onclick="selectMode('full')">
+        <div class="mode-title">完全版 <span class="mode-badge" id="full-count">216問</span></div>
+        <div class="mode-desc">A〜E（超専門）ランクまで全網羅。院試・専門レベルの到達度を精密測定</div>
+      </button>
+    </div>
+
+    <span class="section-label">2. 出題順を選択</span>
+    <div class="order-group">
+      <button type="button" class="order-btn selected" data-order="era" onclick="selectOrder('era')">時代順（古代→現代）</button>
+      <button type="button" class="order-btn" data-order="rank" onclick="selectOrder('rank')">重要度順（A→E）</button>
+      <button type="button" class="order-btn" data-order="random" onclick="selectOrder('random')">ランダム</button>
+    </div>
+
+    <div class="scoring-guide">
+      <strong>採点基準（1問 0〜3点 / タップで即次の問題へ進みます）</strong>
+      <ul>
+        <li><strong>0点：知らない</strong> — 初見・まったく記憶にない</li>
+        <li><strong>1点：名前は聞いたことがある</strong> — 時代や学派の雰囲気はなんとなくわかる</li>
+        <li><strong>2点：主著・主要概念を説明できる</strong> — 用語説明ができる（院試の標準レベル）</li>
+        <li><strong>3点：原典や議論の文脈まで深く知っている</strong> — 専門的な論述ができる（応用・研究レベル）</li>
+      </ul>
+    </div>
+
+    <button type="button" class="primary-btn" onclick="startQuiz()">診断をスタートする</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="quiz-header">
+      <span id="progress-text">1 / 81</span>
+      <div class="nav-btns">
+        <button type="button" class="small-btn" id="prev-btn" onclick="prevQuestion()" disabled>← 1つ戻る</button>
+        <button type="button" class="small-btn" onclick="resetToStart()">最初に戻る</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="q-meta">
+      <span class="tag" id="q-era">古代</span>
+      <span class="tag tag-rank" id="q-rank">A（超頻出）</span>
+    </div>
+
+    <div class="q-body">
+      <div class="q-name" id="q-name">ソクラテス</div>
+      <div class="q-sub" id="q-orig">Σωκράτης（前469-前399）</div>
+    </div>
+
+    <div class="choices" id="choices">
+      <button type="button" class="choice-btn" data-pt="0" onclick="answer(0, this)">
+        <span class="pt-badge">0点</span>
+        <div class="choice-text">
+          <span class="choice-main">知らない</span>
+          <span class="choice-desc">初見・まったく記憶にない</span>
+        </div>
+      </button>
+      <button type="button" class="choice-btn" data-pt="1" onclick="answer(1, this)">
+        <span class="pt-badge">1点</span>
+        <div class="choice-text">
+          <span class="choice-main">名前は聞いたことがある</span>
+          <span class="choice-desc">時代や学派の雰囲気はなんとなくわかる</span>
+        </div>
+      </button>
+      <button type="button" class="choice-btn" data-pt="2" onclick="answer(2, this)">
+        <span class="pt-badge">2点</span>
+        <div class="choice-text">
+          <span class="choice-main">主著・主要概念を説明できる</span>
+          <span class="choice-desc">用語説明ができる（院試の標準レベル）</span>
+        </div>
+      </button>
+      <button type="button" class="choice-btn" data-pt="3" onclick="answer(3, this)">
+        <span class="pt-badge">3点</span>
+        <div class="choice-text">
+          <span class="choice-main">原典や議論の文脈まで深く知っている</span>
+          <span class="choice-desc">専門的な論述ができる（応用・研究レベル）</span>
+        </div>
+      </button>
+    </div>
+    <div class="key-hint">PC操作：数字キー [1]〜[4] で回答 / [Backspace] で1つ戻る</div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="card hidden">
+    <div class="result-hero">
+      <div class="result-course" id="res-course">基礎編（A・Bランク全81名）診断結果</div>
+      <div class="result-rank-title" id="res-title">院試合格圏</div>
+      <div class="result-score" id="res-score">180 <span>/ 243 点（74.1%）</span></div>
+      <div class="result-comment" id="res-comment"></div>
+    </div>
+
+    <div class="breakdown-section">
+      <h3>時代別 達成度</h3>
+      <div id="era-bars"></div>
+    </div>
+
+    <div class="breakdown-section">
+      <h3>院試出題ランク別 達成度</h3>
+      <div id="rank-bars"></div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="secondary-btn" id="copy-btn" onclick="copyResult()">結果をコピーする</button>
+      <button type="button" class="primary-btn" onclick="resetToStart()">もう一度診断する</button>
+    </div>
+
+    <div class="review-header">
+      <h3>回答一覧・主要著作＆概念リスト</h3>
+    </div>
+    <div class="filter-tabs" id="filter-tabs">
+      <button type="button" class="filter-tab active" onclick="filterReview('all', this)">すべて</button>
+      <button type="button" class="filter-tab" onclick="filterReview(0, this)">知らない (0点)</button>
+      <button type="button" class="filter-tab" onclick="filterReview(1, this)">名前だけ (1点)</button>
+      <button type="button" class="filter-tab" onclick="filterReview(2, this)">説明できる (2点)</button>
+      <button type="button" class="filter-tab" onclick="filterReview(3, this)">深く知っている (3点)</button>
+    </div>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+<script>
+const PHILOSOPHERS = [
+  // 1. 古代 (33名)
+  { era: "古代", rank: "A", name: "ソクラテス", orig: "Σωκράτης", years: "前469-前399", works: "（著作なし ※『ソクラテスの弁明』等）", concepts: "無知の知、産婆術、徳は知なり" },
+  { era: "古代", rank: "A", name: "プラトン", orig: "Πλάτων", years: "前427-前347", works: "『国家』『パイドン』『テアイテトス』", concepts: "イデア論、想起説、魂の三分説、哲人王" },
+  { era: "古代", rank: "A", name: "アリストテレス", orig: "Ἀριστοτέλης", years: "前384-前322", works: "『形而上学』『ニコマコス倫理学』『自然学』", concepts: "質料と形相、四原因説、可能態と現実態、中庸" },
+  { era: "古代", rank: "A", name: "パルメニデス", orig: "Παρμενίδης", years: "前515-前450", works: "『自然について』", concepts: "有（あるもの）の唯一性・不変性、真理の道と思惑の道" },
+  { era: "古代", rank: "A", name: "ヘラクレイトス", orig: "Ἡράκλειτος", years: "前540-前480", works: "『自然について』（断片）", concepts: "万物流転（パンタ・レイ）、ロゴス、対立物の統一" },
+  { era: "古代", rank: "A", name: "プロティノス", orig: "Πλωτῖνος", years: "204-270", works: "『エネアデス』", concepts: "一者（ト・ヘン）、流出説、ヌース、魂の帰還" },
+
+  { era: "古代", rank: "B", name: "タレス", orig: "Θαλῆς", years: "前624-前546", works: "（著作なし）", concepts: "アルケー（万物の根源＝水）、物活論" },
+  { era: "古代", rank: "B", name: "デモクリトス", orig: "Δημόκριτος", years: "前460-前370", works: "『大世界秩序』（断片）", concepts: "原子（アトム）と空虚（ケノン）、機械論的唯物論" },
+  { era: "古代", rank: "B", name: "プロタゴラス", orig: "Πρωταγόρας", years: "前490-前420", works: "『真理』（断片）", concepts: "人間は万物の尺度、相対主義、ノモスとピュシス" },
+  { era: "古代", rank: "B", name: "エピクロス", orig: "Ἐπίκουρος", years: "前341-前270", works: "『メノイケウス宛の手紙』『主要教説』", concepts: "アタラクシア（魂の平静）、快楽主義、隠れて生きよ" },
+  { era: "古代", rank: "B", name: "ゼノン（ストア派）", orig: "Ζήνων ὁ Κιτιεύς", years: "前334-前262", works: "『国家論』（断片）", concepts: "アパテイア（情念からの解放）、自然に従って生きる、世界市民主義" },
+  { era: "古代", rank: "B", name: "ピタゴラス", orig: "Πυθαγόρας", years: "前570-前495", works: "（著作なし）", concepts: "万物は数である、魂の輪廻転生、天体の音楽" },
+  { era: "古代", rank: "B", name: "ゼノン（エレア派）", orig: "Ζήνων ὁ Ἐλεάτης", years: "前495-前430", works: "（断片）", concepts: "ゼノンのパラドックス（アキレスと亀、飛ぶ矢）、背理法" },
+  { era: "古代", rank: "B", name: "ゴルギアス", orig: "Γοργίας", years: "前483-前375", works: "『非有について』『ヘレネ賛美』", concepts: "存在・認識・伝達の否定、弁論術の力" },
+  { era: "古代", rank: "B", name: "セクストス・エンペイリコス", orig: "Σέξτος Ἐμπειρικός", years: "160-210", works: "『ピュロン主義哲学の概要』", concepts: "エポケー（判断停止）、アタラクシア、アグリッパの五つのトロポイ" },
+
+  { era: "古代", rank: "C", name: "アナクシマンドロス", orig: "Ἀναξίμανδρος", years: "前610-前546", works: "『自然について』（断片）", concepts: "ト・アペイロン（無限定なもの）" },
+  { era: "古代", rank: "C", name: "エンペドクレス", orig: "Ἐμπεδοκλῆς", years: "前494-前434", works: "『自然について』『浄め』", concepts: "四元素説（火・空気・水・土）、愛と争い" },
+  { era: "古代", rank: "C", name: "アナクサゴラス", orig: "Ἀναξαγόρας", years: "前500-前428", works: "『自然について』（断片）", concepts: "ヌース（理性）、種子（スペルマタ）" },
+  { era: "古代", rank: "C", name: "クセノパネス", orig: "Ξενοφάνης", years: "前570-前475", works: "『風刺詩』（断片）", concepts: "神人同形説批判、唯一不動の神" },
+  { era: "古代", rank: "C", name: "ルクレティウス", orig: "Titus Lucretius Carus", years: "前99-前55", works: "『事物の本性について』", concepts: "原子の偏斜（クリナメン）、死の恐怖からの解放" },
+  { era: "古代", rank: "C", name: "キケロ", orig: "Marcus Tullius Cicero", years: "前106-前43", works: "『義務について』『国家について』", concepts: "折衷主義、自然法、フマニタス" },
+  { era: "古代", rank: "C", name: "セネカ", orig: "Lucius Annaeus Seneca", years: "前4-65", works: "『倫理書簡集』『人生の短さについて』", concepts: "後期ストア派、内面の自由、運命愛" },
+  { era: "古代", rank: "C", name: "エピクテトス", orig: "Ἐπίκτητος", years: "50-135", works: "『提要』『語録』", concepts: "われわれ次第のものとそうでないものの区別" },
+  { era: "古代", rank: "C", name: "マルクス・アウレリウス", orig: "Marcus Aurelius Antoninus", years: "121-180", works: "『自省録』", concepts: "宇宙的ロゴスへの服従、共同体への義務" },
+
+  { era: "古代", rank: "D", name: "ディオゲネス", orig: "Διογένης", years: "前412-前323", works: "（著作なし）", concepts: "キュニコス派（犬儒派）、自足（アウタルケイア）、慣習批判" },
+  { era: "古代", rank: "D", name: "クリュシッポス", orig: "Χρύσιππος", years: "前279-前206", works: "『論理学的諸研究』（断片）", concepts: "ストア派論理学（命題論理）の体系化、運命と両立論" },
+  { era: "古代", rank: "D", name: "ピロン", orig: "Πύρρων", years: "前360-前270", works: "（著作なし）", concepts: "ピュロン主義（懐疑主義）の創始、無差別（アディアフォラ）" },
+  { era: "古代", rank: "D", name: "ポルピュリオス", orig: "Πορφύριος", years: "234-305", works: "『イサゴーゲー（範疇論入門）』", concepts: "ポルピュリオスの木、普遍論争の起点" },
+  { era: "古代", rank: "D", name: "プロクロス", orig: "Πρόκλος", years: "412-485", works: "『神学綱要』", concepts: "留まり・発出・還帰の三幅対、新プラトン主義の体系化" },
+
+  { era: "古代", rank: "E", name: "アレクサンドリアのフィロン", orig: "Φίλων ὁ Ἀλεξανδρεύς", years: "前20-50", works: "『世界の創造について』", concepts: "聖書の寓意的解釈、神と世界の媒介としてのロゴス" },
+  { era: "古代", rank: "E", name: "オリゲネス", orig: "Ὠριγένης", years: "185-253", works: "『諸原理について』", concepts: "万物の究極的回復（アポカタスタシス）、ロゴス神学" },
+  { era: "古代", rank: "E", name: "アレクサンドロス（アフロディシアスの）", orig: "Ἀλέξανδρος ὁ Ἀφροδισιεύς", years: "2世紀末-3世紀初", works: "『魂について』『運命について』", concepts: "アリストテレス注解、能動知性と可能知性" },
+  { era: "古代", rank: "E", name: "ダマスキオス", orig: "Δαμάσκιος", years: "458-538以降", works: "『第一原理についての難問と解決』", concepts: "一者をも超えた不可知なるもの（無名性）" },
+
+  // 2. 中世 (26名)
+  { era: "中世", rank: "A", name: "アウグスティヌス", orig: "Aurelius Augustinus", years: "354-430", works: "『告白』『神の国』『三位一体論』", concepts: "時間論（魂の伸長）、悪の欠如説、恩寵と予定説、照明説" },
+  { era: "中世", rank: "A", name: "アンセルムス", orig: "Anselmus Cantuariensis", years: "1033-1109", works: "『プロスロギオン』『モノロギオン』", concepts: "神の存在の存在論的証明、理解を求める信仰" },
+  { era: "中世", rank: "A", name: "トマス・アクィナス", orig: "Thomas Aquinas", years: "1225-1274", works: "『神学大全』『対異教徒大全』", concepts: "存在と本質の区別、神の存在の五つの道、類比（アナロギア）、自然法" },
+  { era: "中世", rank: "A", name: "オッカムのウィリアム", orig: "Guillelmus de Ockham", years: "1287-1347", works: "『論理学大全』『命題集注解』", concepts: "唯名論（ノミナリズム）、オッカムの剃刀、絶対的権能と秩序づけられた権能" },
+
+  { era: "中世", rank: "B", name: "ボエティウス", orig: "Anicius Manlius Severinus Boethius", years: "480-524", works: "『哲学の慰め』", concepts: "永遠（同時全体的な所有）と時間、普遍問題の提起、人格の定義" },
+  { era: "中世", rank: "B", name: "アベラール", orig: "Petrus Abaelardus", years: "1079-1142", works: "『然りと否』『倫理学（汝自身を知れ）』", concepts: "概念論（唯名論の一形態）、意図の倫理学、弁証法" },
+  { era: "中世", rank: "B", name: "ドゥンス・スコトゥス", orig: "Ioannes Duns Scotus", years: "1265-1308", works: "『オルディナティオ』", concepts: "存在の一義性、このもの性（ハエクセイタス）、形相的区別、意志の優位" },
+  { era: "中世", rank: "B", name: "ニコラウス・クザーヌス", orig: "Nicolaus Cusanus", years: "1401-1464", works: "『知ある無知について』", concepts: "知ある無知、反対の一致（コインキデンティア・オッポジトルム）" },
+
+  { era: "中世", rank: "C", name: "イブン・スィーナー", orig: "ابن سينا", years: "980-1037", works: "『治癒の書』", concepts: "必然的存在者と可能的存在者、空中人間思考実験" },
+  { era: "中世", rank: "C", name: "イブン・ルシュド", orig: "ابن رشد", years: "1126-1198", works: "『自滅の自滅』『アリストテレス大注解』", concepts: "単一知性説、哲学と宗教の調和" },
+  { era: "中世", rank: "C", name: "ボナヴェントゥラ", orig: "Bonaventura", years: "1221-1274", works: "『精神の道程』", concepts: "神への魂の階梯、イデア的照明、フランシスコ会神学" },
+  { era: "中世", rank: "C", name: "アルベルトゥス・マグヌス", orig: "Albertus Magnus", years: "1200-1280", works: "『アリストテレス注解』", concepts: "アリストテレス哲学のキリスト教世界への導入、自然研究" },
+  { era: "中世", rank: "C", name: "マイスター・エックハルト", orig: "Meister Eckhart", years: "1260-1328", works: "『ドイツ語説教集』", concepts: "魂の火花、離脱（アプゲシャイデンハイト）、神性と神" },
+  { era: "中世", rank: "C", name: "偽ディオニュシオス", orig: "Pseudo-Dionysius Areopagita", years: "5世紀末-6世紀初", works: "『神名論』『神秘神学』", concepts: "否定神学（アポファシス）、天上位階論" },
+
+  { era: "中世", rank: "D", name: "エリウゲナ", orig: "Ioannes Scotus Eriugena", years: "810-877", works: "『自然の区分について』", concepts: "創造し創造されない自然等の四区分、否定神学の継承" },
+  { era: "中世", rank: "D", name: "アル＝ファーラービー", orig: "أبو نصر محمد الفارابي", years: "872-950", works: "『有徳都市の住民の諸見解の原理』", concepts: "流出論と政治哲学、哲人王と預言者の一致" },
+  { era: "中世", rank: "D", name: "アル＝ガザーリー", orig: "أبو حامد محمد الغزالي", years: "1058-1111", works: "『哲学者の自滅』", concepts: "因果性の批判（機会原因論的立場）、スーフィズム" },
+  { era: "中世", rank: "D", name: "マイモニデス", orig: "משה בן מימון", years: "1138-1204", works: "『迷える者たちの導き』", concepts: "ユダヤ教とアリストテレス哲学の統合、否定属性論" },
+  { era: "中世", rank: "D", name: "ロジャー・ベーコン", orig: "Roger Bacon", years: "1219-1292", works: "『大著作（オプス・マイウス）』", concepts: "実験科学の提唱、光学・数学の重視" },
+  { era: "中世", rank: "D", name: "フランシスコ・スアレス", orig: "Francisco Suárez", years: "1548-1617", works: "『形而上学討論集』", concepts: "存在の概念的統一、近代形而上学（デカルト等）への橋渡し" },
+
+  { era: "中世", rank: "E", name: "ロバート・グロステスト", orig: "Robertus Grosseteste", years: "1175-1253", works: "『光について』", concepts: "光の形而上学、実験的検証方法" },
+  { era: "中世", rank: "E", name: "ガンのヘンリクス", orig: "Henricus de Gandavo", years: "1217-1293", works: "『任意討論集』", concepts: "本質存在（esse essentiae）と現実存在の志向的区別" },
+  { era: "中世", rank: "E", name: "シゲルス（ブラバントの）", orig: "Sigerus de Brabantia", years: "1240-1284以前", works: "『知性霊魂について』", concepts: "ラテン・アヴェロエス主義、世界の永遠性" },
+  { era: "中世", rank: "E", name: "マルシリウス（パドゥアの）", orig: "Marsilius de Padua", years: "1275-1342", works: "『平和の擁護者』", concepts: "世俗国家の自律性、公会議主義・人民主権の先駆" },
+  { era: "中世", rank: "E", name: "ジャン・ビュリダン", orig: "Ioannes Buridanus", years: "1300-1358以降", works: "『アリストテレス自然学注解』", concepts: "インペトゥス理論、ビュリダンのロバ" },
+  { era: "中世", rank: "E", name: "グレゴリウス（リミニの）", orig: "Gregorius Ariminensis", years: "1300-1358", works: "『命題集注解』", concepts: "命題的指示対象（complexe significabile）" },
+
+  // 3. 近世 (44名)
+  { era: "近世", rank: "A", name: "デカルト", orig: "René Descartes", years: "1596-1650", works: "『方法序説』『省察』", concepts: "方法的懐疑、コギト（我思う、ゆえに我あり）、心身二元論、観念の三分類" },
+  { era: "近世", rank: "A", name: "スピノザ", orig: "Baruch de Spinoza", years: "1632-1677", works: "『エチカ』『神学・政治論』", concepts: "神即自然（汎神論）、実体一元論、属性と様態、コナトゥス、心身並行論" },
+  { era: "近世", rank: "A", name: "ライプニッツ", orig: "Gottfried Wilhelm Leibniz", years: "1646-1716", works: "『モナドロジー』『人間知性新論』", concepts: "モナド（単子）、予定調和、充足理由律、可能世界、微少表象" },
+  { era: "近世", rank: "A", name: "ロック", orig: "John Locke", years: "1632-1704", works: "『人間知性論』『統治二論』", concepts: "タブラ・ラサ（白紙）、第一性質と第二性質、人格の同一性（記憶）、社会契約と所有権" },
+  { era: "近世", rank: "A", name: "バークリー", orig: "George Berkeley", years: "1685-1753", works: "『人知原理論』", concepts: "存在するとは知覚されることである（esse est percipi）、抽象観念批判、非物質論" },
+  { era: "近世", rank: "A", name: "ヒューム", orig: "David Hume", years: "1711-1776", works: "『人間本性論』『人間知性研究』", concepts: "印象と観念、因果性の習慣的起源、人格の束説、事実と当為（ヒュームの法則）" },
+  { era: "近世", rank: "A", name: "カント", orig: "Immanuel Kant", years: "1724-1804", works: "『純粋理性批判』『実践理性批判』『判断力批判』", concepts: "コペルニクス的転回、アプリオリな総合判断、物自体と現象、定言命法、目的の王国" },
+
+  { era: "近世", rank: "B", name: "フランシス・ベーコン", orig: "Francis Bacon", years: "1561-1626", works: "『ノヴム・オルガヌム』", concepts: "四つのイドラ、帰納法、知は力なり" },
+  { era: "近世", rank: "B", name: "ホッブズ", orig: "Thomas Hobbes", years: "1588-1679", works: "『リヴァイアサン』", concepts: "自然状態（万人の万人に対する闘争）、自然権と自然法、社会契約と絶対主権" },
+  { era: "近世", rank: "B", name: "パスカル", orig: "Blaise Pascal", years: "1623-1662", works: "『パンセ』", concepts: "考える葦、繊細の精神と幾何学的精神、神の賭け" },
+  { era: "近世", rank: "B", name: "ルソー", orig: "Jean-Jacques Rousseau", years: "1712-1778", works: "『人間不平等起源論』『社会契約論』『エミール』", concepts: "一般意志、自然へ還れ、憐れみ（ピティエ）" },
+  { era: "近世", rank: "B", name: "モンテーニュ", orig: "Michel de Montaigne", years: "1533-1592", works: "『エセー』", concepts: "ク・セ・ジュ（私は何を知っているか）、懐疑主義、文化相対主義" },
+  { era: "近世", rank: "B", name: "マルブランシュ", orig: "Nicolas Malebranche", years: "1638-1715", works: "『真理の探究』", concepts: "機会原因論、神のうちにすべてのものを見る" },
+
+  { era: "近世", rank: "C", name: "マキャヴェッリ", orig: "Niccolò Machiavelli", years: "1469-1527", works: "『君主論』『ディスコルシ』", concepts: "ヴィルトゥ（力量）とフォルトゥーナ（運命）、政治と道徳の分離" },
+  { era: "近世", rank: "C", name: "ジョルダーノ・ブルーノ", orig: "Giordano Bruno", years: "1548-1600", works: "『無限、宇宙および諸世界について』", concepts: "無限宇宙論、宇宙の霊魂" },
+  { era: "近世", rank: "C", name: "ガッサンディ", orig: "Pierre Gassendi", years: "1592-1655", works: "『省察に対する第五反論』『哲学集成』", concepts: "エピクロス原子論の復興、デカルト生得観念批判" },
+  { era: "近世", rank: "C", name: "アルノー", orig: "Antoine Arnauld", years: "1612-1694", works: "『ポール・ロワイヤル論理学』『省察に対する第四反論』", concepts: "デカルトの循環の指摘、表象論的知覚説" },
+  { era: "近世", rank: "C", name: "ピエール・ベール", orig: "Pierre Bayle", years: "1647-1706", works: "『歴史批評辞典』", concepts: "寛容論、信仰と理性の二律背反、悪の問題" },
+  { era: "近世", rank: "C", name: "シャフツベリ", orig: "Anthony Ashley Cooper, 3rd Earl of Shaftesbury", years: "1671-1713", works: "『人間、風習、意見、時代の諸特徴』", concepts: "道徳感覚（モラル・センス）、美と善の一致" },
+  { era: "近世", rank: "C", name: "ハチスン", orig: "Francis Hutcheson", years: "1694-1746", works: "『美と徳の観念の起源』", concepts: "道徳感覚学派の体系化、最大多数の最大幸福の先駆的定式" },
+  { era: "近世", rank: "C", name: "コンディヤック", orig: "Étienne Bonnot de Condillac", years: "1714-1780", works: "『感覚論』", concepts: "感覚論（彫像の思考実験）、言語と分析的方法" },
+  { era: "近世", rank: "C", name: "ディドロ", orig: "Denis Diderot", years: "1713-1784", works: "『百科全書』『ダランベールの夢』", concepts: "生気論的唯物論、盲人書簡" },
+  { era: "近世", rank: "C", name: "モンテスキュー", orig: "Charles-Louis de Secondat, Baron de Montesquieu", years: "1689-1755", works: "『法の精神』", concepts: "三権分立、風土論、政体の三分類" },
+  { era: "近世", rank: "C", name: "ヴォルテール", orig: "Voltaire / François-Marie Arouet", years: "1694-1778", works: "『哲学書簡』『寛容論』", concepts: "理神論、宗教的寛容、最善説批判（『カンディード』）" },
+
+  { era: "近世", rank: "D", name: "トマス・リード", orig: "Thomas Reid", years: "1710-1796", works: "『常識の原理による人間精神の探究』", concepts: "スコットランド常識学派、直接実在論、観念説批判" },
+  { era: "近世", rank: "D", name: "エドマンド・バーク", orig: "Edmund Burke", years: "1729-1797", works: "『フランス革命の省察』『崇高と美の観念の起源』", concepts: "保守主義、時効（プレスクプリション）、崇高論" },
+  { era: "近世", rank: "D", name: "ラ・メトリ", orig: "Julien Offray de La Mettrie", years: "1709-1751", works: "『人間機械論』", concepts: "機械論的唯物論、心身一元論" },
+  { era: "近世", rank: "D", name: "ヴィーコ", orig: "Giambattista Vico", years: "1668-1744", works: "『新しい学』", concepts: "作ることと知ることの互換性（verum-factum）、歴史の循環論" },
+  { era: "近世", rank: "D", name: "クリスティアン・ヴォルフ", orig: "Christian Wolff", years: "1679-1754", works: "『ドイツ語形而上学』", concepts: "ライプニッツ＝ヴォルフ学派、一般形而上学と特殊形而上学の区分" },
+  { era: "近世", rank: "D", name: "バウムガルテン", orig: "Alexander Gottlieb Baumgarten", years: "1714-1762", works: "『美学（エステティカ）』", concepts: "感性的認識の学としての美学の創設" },
+  { era: "近世", rank: "D", name: "レッシング", orig: "Gotthold Ephraim Lessing", years: "1729-1781", works: "『ラオコオン』『人類の教育』", concepts: "宗教的寛容、歴史の理性的進歩" },
+  { era: "近世", rank: "D", name: "ヘルダー", orig: "Johann Gottfried Herder", years: "1744-1803", works: "『言語起源論』『人類歴史哲学考』", concepts: "言語と理性の不可分性、民族精神、文化多元主義" },
+  { era: "近世", rank: "D", name: "ヤコービ", orig: "Friedrich Heinrich Jacobi", years: "1743-1819", works: "『スピノザの教説に関する書簡』", concepts: "物自体概念の矛盾指摘、信仰哲学、ニヒリズム批判" },
+  { era: "近世", rank: "D", name: "マイモン", orig: "Salomon Maimon", years: "1753-1800", works: "『超越論的哲学についての試論』", concepts: "物自体の否定（非理性的数としての位置づけ）、意識の微分" },
+  { era: "近世", rank: "D", name: "ラインホルト", orig: "Karl Leonhard Reinhold", years: "1757-1823", works: "『表象能力の新理論の試み』", concepts: "根源哲学、意識の命題（表象の主観・客観からの区別）" },
+
+  { era: "近世", rank: "E", name: "ゲリンクス", orig: "Arnold Geulincx", years: "1624-1669", works: "『倫理学』", concepts: "機会原因論、二個の時計の比喩" },
+  { era: "近世", rank: "E", name: "カドワース", orig: "Ralph Cudworth", years: "1617-1688", works: "『宇宙の真の知性的体系』", concepts: "ケンブリッジ・プラトン学派、形成的自然" },
+  { era: "近世", rank: "E", name: "ヘンリー・モア", orig: "Henry More", years: "1614-1687", works: "『不死性について』", concepts: "絶対空間論、精神の広がり" },
+  { era: "近世", rank: "E", name: "マンデヴィル", orig: "Bernard Mandeville", years: "1670-1733", works: "『蜂の寓話』", concepts: "私悪すなわち公益" },
+  { era: "近世", rank: "E", name: "ドルバック", orig: "Paul Henri Thiry, Baron d'Holbach", years: "1723-1789", works: "『自然の体系』", concepts: "徹底した無神論的・決定論的唯物論" },
+  { era: "近世", rank: "E", name: "ハマン", orig: "Johann Georg Hamann", years: "1730-1788", works: "『純粋理性批判のメタ批判』", concepts: "言語の根源性、信仰と感性の優位" },
+  { era: "近世", rank: "E", name: "モーゼス・メンデルスゾーン", orig: "Moses Mendelssohn", years: "1729-1786", works: "『パイドン』『エルサレム』", concepts: "ユダヤ啓蒙主義、魂の不死の証明、信教の自由" },
+  { era: "近世", rank: "E", name: "テテンス", orig: "Johann Nicolaus Tetens", years: "1736-1807", works: "『人間本性とその発展についての哲学的試論』", concepts: "知・情・意の三分法、カントへの影響" },
+  { era: "近世", rank: "E", name: "フリードリヒ・シュレーゲル", orig: "Friedrich Schlegel", years: "1772-1829", works: "『アテネーウム断章』", concepts: "ロマン主義的イロニー、普遍的漸進ポエジー" },
+
+  // 4. 19世紀 (39名)
+  { era: "19世紀", rank: "A", name: "フィヒテ", orig: "Johann Gottlieb Fichte", years: "1762-1814", works: "『全知識学の基礎』", concepts: "自我・非我・絶対的自我、事行（タートハンドルング）、知識学" },
+  { era: "19世紀", rank: "A", name: "シェリング", orig: "Friedrich Wilhelm Joseph Schelling", years: "1775-1854", works: "『超越論的観念論の体系』『人間的自由の本質』", concepts: "自然哲学、同一哲学、知的直観、積極哲学" },
+  { era: "19世紀", rank: "A", name: "ヘーゲル", orig: "Georg Wilhelm Friedrich Hegel", years: "1770-1831", works: "『精神現象学』『大論理学』『法の哲学』", concepts: "弁証法（止揚）、絶対知、主人と奴隷の弁証法、人倫" },
+  { era: "19世紀", rank: "A", name: "ショーペンハウアー", orig: "Arthur Schopenhauer", years: "1788-1860", works: "『意志と表象としての世界』", concepts: "盲目的な生存意志、根拠律、厭世主義、芸術による解脱" },
+  { era: "19世紀", rank: "A", name: "キルケゴール", orig: "Søren Kierkegaard", years: "1813-1855", works: "『あれか、これか』『死に至る病』『不安の概念』", concepts: "単独者、実存の三段階（美的・倫理的・宗教的）、主体性こそ真理" },
+  { era: "19世紀", rank: "A", name: "マルクス", orig: "Karl Marx", years: "1818-1883", works: "『経済学・哲学草稿』『ドイツ・イデオロギー』『資本論』", concepts: "疎外された労働、史的唯物論、上部構造と下部構造、物象化" },
+  { era: "19世紀", rank: "A", name: "ニーチェ", orig: "Friedrich Nietzsche", years: "1844-1900", works: "『ツァラトゥストラはこう言った』『道徳の系譜』", concepts: "神は死んだ、ニヒリズム、力への意志、永劫回帰、ルサンチマン、超人" },
+  { era: "19世紀", rank: "A", name: "J・S・ミル", orig: "John Stuart Mill", years: "1806-1873", works: "『自由論』『功利主義論』『論理学体系』", concepts: "質的功利主義、危害原則、帰納法の五法則" },
+
+  { era: "19世紀", rank: "B", name: "ベンサム", orig: "Jeremy Bentham", years: "1748-1832", works: "『道徳および立法の諸原理序説』", concepts: "量的功利主義（快楽計算）、最大多数の最大幸福、パノプティコン" },
+  { era: "19世紀", rank: "B", name: "フォイエルバッハ", orig: "Ludwig Feuerbach", years: "1804-1872", works: "『キリスト教の本質』", concepts: "人間学的唯物論、自己疎外としての宗教、我と汝" },
+  { era: "19世紀", rank: "B", name: "パース", orig: "Charles Sanders Peirce", years: "1839-1914", works: "『いかにしてわれわれの観念を明晰にするか』", concepts: "プラグマティズムの格率、アブダクション（仮説形成）、記号論（イコン・インデックス・シンボル）" },
+  { era: "19世紀", rank: "B", name: "ウィリアム・ジェームズ", orig: "William James", years: "1842-1910", works: "『プラグマティズム』『純粋経験の試論』", concepts: "真理の道具説、根源的経験論、信じる意志" },
+  { era: "19世紀", rank: "B", name: "デューイ", orig: "John Dewey", years: "1859-1952", works: "『経験と自然』『民主主義と教育』", concepts: "道具主義（インストゥルメンタリズム）、探究の理論、状況" },
+  { era: "19世紀", rank: "B", name: "ブレンターノ", orig: "Franz Brentano", years: "1838-1917", works: "『経験的立場からの心理学』", concepts: "志向性（志向的内在）、記述的心理学、明証性" },
+  { era: "19世紀", rank: "B", name: "ディルタイ", orig: "Wilhelm Dilthey", years: "1833-1911", works: "『精神科学序説』", concepts: "精神科学と自然科学の区別（了解と説明）、体験・表現・了解、生（レーベン）" },
+  { era: "19世紀", rank: "B", name: "ベルクソン", orig: "Henri Bergson", years: "1859-1941", works: "『時間と自由』『物質と記憶』『創造的進化』", concepts: "純粋持続、エラン・ヴィタール（生の飛躍）、イマージュ、記憶と知覚" },
+
+  { era: "19世紀", rank: "C", name: "コント", orig: "Auguste Comte", years: "1798-1857", works: "『実証哲学講義』", concepts: "三段階の法則（神学的・形而上学的・実証的）、社会学の創始" },
+  { era: "19世紀", rank: "C", name: "シュライアマハー", orig: "Friedrich Schleiermacher", years: "1768-1834", works: "『解釈学』『宗教論』", concepts: "一般解釈学の創始、解釈学的循環、絶対依存の感情" },
+  { era: "19世紀", rank: "C", name: "エンゲルス", orig: "Friedrich Engels", years: "1820-1895", works: "『反デューリング論』『自然の弁証法』", concepts: "弁証法的唯物論の定式化、量から質への転化" },
+  { era: "19世紀", rank: "C", name: "シジウィック", orig: "Henry Sidgwick", years: "1838-1900", works: "『倫理学の諸方法』", concepts: "直観主義と功利主義の統合、実践理性の二元論" },
+  { era: "19世紀", rank: "C", name: "ジンメル", orig: "Georg Simmel", years: "1858-1918", works: "『貨幣の哲学』『社会学』", concepts: "形式社会学、生の悲劇（主観的文化と客観的文化の乖離）" },
+  { era: "19世紀", rank: "C", name: "マッハ", orig: "Ernst Mach", years: "1838-1916", works: "『感覚の分析』", concepts: "要素一元論（中立一元論の先駆）、思考経済、形而上学批判" },
+  { era: "19世紀", rank: "C", name: "ポアンカレ", orig: "Henri Poincaré", years: "1854-1912", works: "『科学と仮説』", concepts: "規約主義（コンヴェンショナリズム）、幾何学の公理の性格" },
+  { era: "19世紀", rank: "C", name: "ヴィンデルバント", orig: "Wilhelm Windelband", years: "1848-1915", works: "『歴史と自然科学』", concepts: "西南ドイツ学派（新カント派）、法則定立的と個性記述的、価値哲学" },
+  { era: "19世紀", rank: "C", name: "ヘルマン・コーエン", orig: "Hermann Cohen", years: "1842-1918", works: "『純粋認識の論理学』", concepts: "マールブルク学派（新カント派）、産出としての思考、根源の原理" },
+
+  { era: "19世紀", rank: "D", name: "シュティルナー", orig: "Max Stirner", years: "1806-1856", works: "『唯一者とその所有』", concepts: "徹底した個人主義・エゴイズム、固定観念（お化け）批判" },
+  { era: "19世紀", rank: "D", name: "スペンサー", orig: "Herbert Spencer", years: "1820-1903", works: "『第一原理』", concepts: "社会進化論、不可知論、適者生存" },
+  { era: "19世紀", rank: "D", name: "ロッツェ", orig: "Hermann Lotze", years: "1817-1881", works: "『論理学』『ミクロコスモス』", concepts: "妥当（Geltung）の概念、価値哲学への影響" },
+  { era: "19世紀", rank: "D", name: "ジョージ・ブール", orig: "George Boole", years: "1815-1864", works: "『思考の法則』", concepts: "ブール代数、記号論理学の創始" },
+  { era: "19世紀", rank: "D", name: "ボーツァーノ", orig: "Bernard Bolzano", years: "1781-1848", works: "『知識学』", concepts: "命題自体（Satz an sich）、表象自体、反心理主義の先駆" },
+  { era: "19世紀", rank: "D", name: "マイノング", orig: "Alexius Meinong", years: "1853-1920", works: "『対象論について』", concepts: "対象論、存在しない対象（金の山・丸い四角）の志向性" },
+  { era: "19世紀", rank: "D", name: "リッケルト", orig: "Heinrich Rickert", years: "1863-1936", works: "『文化科学と自然科学』", concepts: "価値関係的（価値自由との対比）、文化科学の方法論" },
+  { era: "19世紀", rank: "D", name: "ピエール・デュエム", orig: "Pierre Duhem", years: "1861-1916", works: "『物理理論の目的と構造』", concepts: "デュエム＝クワイン・テーゼ（決定実験の不可能性）、全体論" },
+
+  { era: "19世紀", rank: "E", name: "ナトルプ", orig: "Paul Natorp", years: "1854-1924", works: "『プラトンのイデア論』", concepts: "マールブルク学派、再構成的心理学、イデアの方法論的解釈" },
+  { era: "19世紀", rank: "E", name: "トレンデレンブルク", orig: "Friedrich Adolf Trendelenburg", years: "1802-1872", works: "『論理学研究』", concepts: "有機的世界観、ヘーゲル弁証法批判、アリストテレス復興" },
+  { era: "19世紀", rank: "E", name: "D・F・シュトラウス", orig: "David Friedrich Strauß", years: "1808-1874", works: "『イエスの生涯』", concepts: "福音書の神話的解釈、ヘーゲル左派の起点" },
+  { era: "19世紀", rank: "E", name: "ブルーノ・バウアー", orig: "Bruno Bauer", years: "1809-1882", works: "『共観福音書批判』", concepts: "自己意識の哲学、無神論的ヘーゲル左派" },
+  { era: "19世紀", rank: "E", name: "テオドール・リップス", orig: "Theodor Lipps", years: "1851-1914", works: "『美学』", concepts: "感情移入（Einfühlung）説、論理学的心理主義" },
+  { era: "19世紀", rank: "E", name: "アヴェナリウス", orig: "Richard Avenarius", years: "1843-1896", works: "『純粋経験批判』", concepts: "経験批判論、思考経済の原理、原理的同格" },
+
+  // 5. 現代 (74名 ※ラントグレーベ除外)
+  { era: "現代", rank: "A", name: "フレーゲ", orig: "Gottlob Frege", years: "1848-1925", works: "『概念記法』『意義と意味について』", concepts: "意義（Sinn）と意味（Bedeutung）、述語論理学の創始、反心理主義、文脈原理" },
+  { era: "現代", rank: "A", name: "フッサール", orig: "Edmund Husserl", years: "1859-1938", works: "『論理学研究』『イデーンI』『ヨーロッパ諸学の危機』", concepts: "現象学的還元（エポケー）、志向性（ノエシス・ノエマ）、生活世界、間主観性" },
+  { era: "現代", rank: "A", name: "ハイデガー", orig: "Martin Heidegger", years: "1889-1976", works: "『存在と時間』『形而上学入門』", concepts: "基礎的存在論、現存在（ダーザイン）、世界内存在、気遣い、存在忘却、性起（エアアイグニス）" },
+  { era: "現代", rank: "A", name: "ラッセル", orig: "Bertrand Russell", years: "1872-1970", works: "『指示について』『プリンキピア・マテマティカ』", concepts: "確定記述の理論、論理的原子論、ラッセルのパラドックス、タイプ理論" },
+  { era: "現代", rank: "A", name: "ウィトゲンシュタイン", orig: "Ludwig Wittgenstein", years: "1889-1951", works: "『論理哲学論考』『哲学探究』", concepts: "写像理論、語りえぬもの、言語ゲーム、家族的類似性、私的言語論" },
+  { era: "現代", rank: "A", name: "サルトル", orig: "Jean-Paul Sartre", years: "1905-1980", works: "『存在と無』『実存主義はヒューマニズムである』", concepts: "実存は本質に先立つ、即自と対自、自由の刑、アンガージュマン、まなざし" },
+  { era: "現代", rank: "A", name: "メルロ＝ポンティ", orig: "Maurice Merleau-Ponty", years: "1908-1961", works: "『知覚の現象学』『見えるものと見えないもの』", concepts: "身体図式、生きられた身体、両義性、肉（シェール）、キアスム" },
+  { era: "現代", rank: "A", name: "クワイン", orig: "Willard Van Orman Quine", years: "1908-2000", works: "『経験主義の二つのドグマ』『ことばと対象』", concepts: "分析と総合の二分法批判、全体論、翻訳の不確定性、自然化された認識論" },
+  { era: "現代", rank: "A", name: "ロールズ", orig: "John Rawls", years: "1921-2002", works: "『正義論』『政治的リベラリズム』", concepts: "無知のヴェール、原初状態、正義の二原理（格差原理）、重なり合う合意" },
+  { era: "現代", rank: "A", name: "フーコー", orig: "Michel Foucault", years: "1926-1984", works: "『言葉と物』『監獄の誕生』『知への意志』", concepts: "エピステーメー、権力／知、規律訓練権力、パノプティコン、生権力" },
+  { era: "現代", rank: "A", name: "デリダ", orig: "Jacques Derrida", years: "1930-2004", works: "『グラマトロジーについて』『声と現象』", concepts: "脱構築（ディコンストラクション）、差延（ディフェランス）、音声中心主義批判、エクリチュール" },
+
+  { era: "現代", rank: "B", name: "レヴィナス", orig: "Emmanuel Levinas", years: "1906-1995", works: "『全体性と無限』『存在の彼方へ』", concepts: "他者の顔、倫理が第一哲学である、イリヤ（ある）、痕跡" },
+  { era: "現代", rank: "B", name: "アーレント", orig: "Hannah Arendt", years: "1906-1975", works: "『人間の条件』『全体主義の起源』『エルサレムのアイヒマン』", concepts: "活動的生（労働・仕事・活動）、複数性、悪の凡庸さ" },
+  { era: "現代", rank: "B", name: "ポパー", orig: "Karl Popper", years: "1902-1994", works: "『科学的発見の論理』『開かれた社会とその敵』", concepts: "反証可能性、批判的合理主義、漸次的社会工学、三世界論" },
+  { era: "現代", rank: "B", name: "G・E・ムーア", orig: "George Edward Moore", years: "1873-1958", works: "『倫理学原理』『常識の擁護』", concepts: "自然主義的誤謬、開かれた問い論法、日常言語・常識の実在論" },
+  { era: "現代", rank: "B", name: "ガダマー", orig: "Hans-Georg Gadamer", years: "1900-2002", works: "『真理と方法』", concepts: "哲学的解釈学、地平融合、作用史的意識、先入見の復権" },
+  { era: "現代", rank: "B", name: "リクール", orig: "Paul Ricœur", years: "1913-2005", works: "『時間と物語』『他者のような自己自身』", concepts: "物語的アイデンティティ、疑惑の解釈学、三重のミメーシス" },
+  { era: "現代", rank: "B", name: "アドルノ", orig: "Theodor W. Adorno", years: "1903-1969", works: "『啓蒙の弁証法』『否定弁証法』『美学理論』", concepts: "非同一性、道具的理性批判、文化産業" },
+  { era: "現代", rank: "B", name: "ハーバーマス", orig: "Jürgen Habermas", years: "1929-", works: "『コミュニケーション的行為の理論』『公共性の構造転換』", concepts: "コミュニケーション的合理性、生活世界の植民地化、討議倫理学" },
+  { era: "現代", rank: "B", name: "カルナップ", orig: "Rudolf Carnap", years: "1891-1970", works: "『世界の論理的構築』『言語の論理的構文論』", concepts: "論理実証主義、意味の検証可能性基準、形而上学の克服、寛容の原理" },
+  { era: "現代", rank: "B", name: "ライル", orig: "Gilbert Ryle", years: "1900-1976", works: "『心の概念』", concepts: "カテゴリー錯誤、機械の中の幽霊、知ること（knowing-howとknowing-that）" },
+  { era: "現代", rank: "B", name: "オースティン", orig: "John Langshaw Austin", years: "1911-1960", works: "『言語と行為』", concepts: "言語行為論（発話内行為・発話媒介行為）、遂行的発話と事実確認的発話" },
+  { era: "現代", rank: "B", name: "ストローソン", orig: "Peter Frederick Strawson", years: "1919-2006", works: "『個体』『自由と憤慨』", concepts: "記述的形而上学、基礎的個体としての物体と人、反応的態度" },
+  { era: "現代", rank: "B", name: "トマス・クーン", orig: "Thomas Samuel Kuhn", years: "1922-1996", works: "『科学革命の構造』", concepts: "パラダイム、通常科学、共約不可能性（通約不可能性）" },
+  { era: "現代", rank: "B", name: "デイヴィドソン", orig: "Donald Davidson", years: "1917-2003", works: "『行為・出来事・真理』『真理と解釈』", concepts: "非法則的一元論、根元的解釈、寛容の原理、概念枠の批判" },
+  { era: "現代", rank: "B", name: "パトナム", orig: "Hilary Putnam", years: "1926-2016", works: "『理性・真理・歴史』", concepts: "双子地球思考実験、意味の外在主義、機能主義、水槽の中の脳、内的実在論" },
+  { era: "現代", rank: "B", name: "クリプキ", orig: "Saul Kripke", years: "1940-2022", works: "『名指しと必然性』『ウィトゲンシュタインのパラドックス』", concepts: "固定指示子、アポステリオリな必然性、因果説、規則従属の懐疑論" },
+  { era: "現代", rank: "B", name: "サール", orig: "John Searle", years: "1932-2025", works: "『言語行為』『心・脳・科学』", concepts: "中国語の部屋、志向性、制度的事実（構成的規則）" },
+  { era: "現代", rank: "B", name: "ドゥルーズ", orig: "Gilles Deleuze", years: "1925-1995", works: "『差異と反復』『千のプラトー（共著）』", concepts: "内在平面、リゾーム、器官なき身体、生成変化、ノマド" },
+
+  { era: "現代", rank: "C", name: "ホワイトヘッド", orig: "Alfred North Whitehead", years: "1861-1947", works: "『過程と実在』", concepts: "プロセス哲学、現実的契機、抱握（プリヘンション）、具体的置き違いの誤謬" },
+  { era: "現代", rank: "C", name: "マックス・シェーラー", orig: "Max Scheler", years: "1874-1928", works: "『倫理学における形式主義と実質的価値倫理学』", concepts: "実質的価値倫理学、愛と憎しみの秩序、哲学的人間学" },
+  { era: "現代", rank: "C", name: "ヤスパース", orig: "Karl Jaspers", years: "1883-1969", works: "『哲学』『歴史の起源と目標』", concepts: "限界状況、実存的開明、包括者、枢軸時代" },
+  { era: "現代", rank: "C", name: "カッシーラー", orig: "Ernst Cassirer", years: "1874-1945", works: "『シンボル形式の哲学』", concepts: "象徴的動物（アニマル・シンボリクム）、実体概念から機能概念へ" },
+  { era: "現代", rank: "C", name: "ボーヴォワール", orig: "Simone de Beauvoir", years: "1908-1986", works: "『第二の性』『曖昧さの倫理』", concepts: "人は女に生まれるのではない、女になるのだ、他者性" },
+  { era: "現代", rank: "C", name: "カール・シュミット", orig: "Carl Schmitt", years: "1888-1985", works: "『政治神学』『政治的なものの概念』", concepts: "友敵理論、例外状態（主権者とは例外状態を決定する者である）" },
+  { era: "現代", rank: "C", name: "ルカーチ", orig: "György Lukács", years: "1885-1971", works: "『歴史と階級意識』", concepts: "物象化（再物化）論、全体性のカテゴリー、西欧マルクス主義の起点" },
+  { era: "現代", rank: "C", name: "ベンヤミン", orig: "Walter Benjamin", years: "1892-1940", works: "『複製技術時代の芸術作品』『歴史の概念について』", concepts: "アウラの凋落、歴史の天使、メシア的時間" },
+  { era: "現代", rank: "C", name: "ホルクハイマー", orig: "Max Horkheimer", years: "1895-1973", works: "『伝統的理論と批判的理論』『啓蒙の弁証法（共著）』", concepts: "批判理論、道具的理性批判" },
+  { era: "現代", rank: "C", name: "シュリック", orig: "Moritz Schlick", years: "1882-1936", works: "『一般認識論』", concepts: "ウィーン学団の創始、検証原理（命題の意味はその検証の方法である）" },
+  { era: "現代", rank: "C", name: "エア", orig: "Alfred Jules Ayer", years: "1910-1989", works: "『言語・真理・論理』", concepts: "論理実証主義の英語圏導入、倫理の情動説" },
+  { era: "現代", rank: "C", name: "アンスコム", orig: "G. E. M. Anscombe", years: "1919-2001", works: "『インテンション』『近代道徳哲学』", concepts: "実践的推論、行為の意図、徳倫理学の復興" },
+  { era: "現代", rank: "C", name: "デイヴィド・ルイス", orig: "David Kellogg Lewis", years: "1941-2001", works: "『世界の複数性について』", concepts: "様相実在論、対応者理論、反事実的条件法" },
+  { era: "現代", rank: "C", name: "ネーゲル", orig: "Thomas Nagel", years: "1937-", works: "『コウモリであるとはどのようなことか』『どこでもないところからの眺め』", concepts: "クオリア（主観的経験）、道徳的運" },
+  { era: "現代", rank: "C", name: "パーフィット", orig: "Derek Parfit", years: "1942-2017", works: "『理由と人格』", concepts: "人格の同一性の還元主義、心理的連結性、非同一性問題" },
+  { era: "現代", rank: "C", name: "バーナード・ウィリアムズ", orig: "Bernard Williams", years: "1929-2003", works: "『倫理学と哲学の限界』", concepts: "道徳的運、インテグリティ（誠実性）、内的理由と外的理由" },
+  { era: "現代", rank: "C", name: "ロバート・ノージック", orig: "Robert Nozick", years: "1938-2002", works: "『アナーキー・国家・ユートピア』", concepts: "リバタリアニズム、最小国家、権原理論、経験機械" },
+  { era: "現代", rank: "C", name: "テイラー", orig: "Charles Taylor", years: "1931-", works: "『自我の源泉』『承認をめぐる政治』", concepts: "コミュニタリアニズム、負荷なき自我批判、承認の政治" },
+  { era: "現代", rank: "C", name: "マッキンタイア", orig: "Alasdair MacIntyre", years: "1929-2025", works: "『美徳なき時代』", concepts: "徳倫理学の復興、実践と物語的統一、伝統の合理性" },
+  { era: "現代", rank: "C", name: "ローティ", orig: "Richard Rorty", years: "1931-2007", works: "『哲学と自然の鏡』『偶然性・アイロニー・連帯』", concepts: "反表象主義、ネオ・プラグマティズム、リベラル・アイロニスト" },
+  { era: "現代", rank: "C", name: "バルト", orig: "Roland Barthes", years: "1915-1980", works: "『神話作用』『作者の死』", concepts: "構造主義記号論、コノテーションとデノテーション、作者の死" },
+  { era: "現代", rank: "C", name: "アルチュセール", orig: "Louis Althusser", years: "1918-1990", works: "『マルクスのために』『イデオロギーと国家のイデオロギー装置』", concepts: "認識論的切断、重層的決定、呼びかけ（インターペレーション）" },
+
+  { era: "現代", rank: "D", name: "ブロッホ", orig: "Ernst Bloch", years: "1885-1977", works: "『希望の原理』", concepts: "まだないもの（ノッホ・ニヒト）の存在論、具体的ユートピア" },
+  { era: "現代", rank: "D", name: "マルクーゼ", orig: "Herbert Marcuse", years: "1898-1979", works: "『一次元的人間』『エロス的文明』", concepts: "抑圧的寛容、一次元的思考、過剰抑圧" },
+  { era: "現代", rank: "D", name: "ラムジー", orig: "Frank P. Ramsey", years: "1903-1930", works: "『事実と命題』『真理と確率』", concepts: "真理の余剰説、ラムジー文、主観確率" },
+  { era: "現代", rank: "D", name: "タルスキ", orig: "Alfred Tarski", years: "1901-1983", works: "『形式化された言語における真理概念』", concepts: "真理の意味論的定義（T文）、対象言語とメタ言語" },
+  { era: "現代", rank: "D", name: "ウィルフリド・セラーズ", orig: "Wilfrid Sellars", years: "1912-1989", works: "『経験論と心の哲学』", concepts: "所与の神話批判、理由の空間、科学的イメージと顕在的イメージ" },
+  { era: "現代", rank: "D", name: "マイケル・ダメット", orig: "Michael Dummett", years: "1925-2011", works: "『フレーゲ：言語の哲学』", concepts: "反実在論、主張可能性条件、構成主義的意味論" },
+  { era: "現代", rank: "D", name: "バタイユ", orig: "Georges Bataille", years: "1897-1962", works: "『呪われた部分』『エロティシズム』", concepts: "蕩尽（消尽）、一般経済学、供犠、内的体験" },
+  { era: "現代", rank: "D", name: "リオタール", orig: "Jean-François Lyotard", years: "1924-1998", works: "『ポストモダンの条件』『文の抗争』", concepts: "大きな物語の終焉、ディフェラン（抗争）" },
+  { era: "現代", rank: "D", name: "ボードリヤール", orig: "Jean Baudrillard", years: "1929-2007", works: "『消費社会の神話と構造』『シミュラークルとシミュレーション』", concepts: "シミュラークル、ハイパーリアル、記号消費" },
+  { era: "現代", rank: "D", name: "バシュラール", orig: "Gaston Bachelard", years: "1884-1962", works: "『科学的精神の形成』『空間の詩学』", concepts: "認識論的切断、認識論的障害、想像力の現象学" },
+  { era: "現代", rank: "D", name: "カンギレム", orig: "Georges Canguilhem", years: "1904-1995", works: "『正常と病理』", concepts: "規範性（ノルマティヴィテ）、生命の哲学、歴史的認識論" },
+  { era: "現代", rank: "D", name: "アガンベン", orig: "Giorgio Agamben", years: "1942-", works: "『ホモ・サケル』『例外状態』", concepts: "剥き出しの生（ゾーエーとビオス）、例外状態、潜在性" },
+  { era: "現代", rank: "D", name: "バディウ", orig: "Alain Badiou", years: "1937-", works: "『存在と出来事』", concepts: "数学＝存在論（集合論）、出来事（エヴェヌマン）、真理への忠実性" },
+  { era: "現代", rank: "D", name: "バトラー", orig: "Judith Butler", years: "1956-", works: "『ジェンダー・トラブル』", concepts: "ジェンダーのパフォーマティヴィティ、異性愛マトリクス、可傷性" },
+
+  { era: "現代", rank: "E", name: "オイゲン・フィンク", orig: "Eugen Fink", years: "1905-1975", works: "『第六デカルト的省察』『世界の現象学』", concepts: "超越論的方法論、世界・遊戯の哲学" },
+  { era: "現代", rank: "E", name: "ロマン・インガルデン", orig: "Roman Ingarden", years: "1893-1970", works: "『文学的芸術作品』『世界の実在をめぐる論争』", concepts: "実在論的現象学、純粋志向的対象、層の理論" },
+  { era: "現代", rank: "E", name: "ヤン・パトチカ", orig: "Jan Patočka", years: "1907-1977", works: "『歴史哲学についての異端的論考』", concepts: "非主観的現象学、魂の配慮、自然的現出の場" },
+  { era: "現代", rank: "E", name: "ミシェル・アンリ", orig: "Michel Henry", years: "1922-2002", works: "『顕現の本質』『受肉』", concepts: "生の現象学、自己触発、内在性の哲学" },
+  { era: "現代", rank: "E", name: "ギャレス・エヴァンズ", orig: "Gareth Evans", years: "1946-1980", works: "『指示の諸相』", concepts: "非概念的内容、指示の因果説批判、単称思考" },
+  { era: "現代", rank: "E", name: "ロデリック・チザム", orig: "Roderick Chisholm", years: "1916-1999", works: "『知覚』『人称と対象』", concepts: "志向性の言語的基準、基礎づけ主義的認識論" },
+  { era: "現代", rank: "E", name: "アーサー・プライアー", orig: "Arthur Prior", years: "1914-1969", works: "『過去・現在・未来』", concepts: "時制論理学（テンポラル・ロジック）の創始、現在主義" },
+  { era: "現代", rank: "E", name: "シモンドン", orig: "Gilbert Simondon", years: "1924-1989", works: "『個体化の光に照らされた形而上学』", concepts: "個体化の哲学、準安定性、技術的対象" },
+  { era: "現代", rank: "E", name: "アントニオ・ネグリ", orig: "Antonio Negri", years: "1933-2023", works: "『帝国（共著）』『構成的権力』", concepts: "マルチチュード、非物質的労働、スピノザ的唯物論" }
+];
+
+const RANK_LABELS = {
+  A: "A（超頻出）",
+  B: "B（頻出）",
+  C: "C（標準）",
+  D: "D（応用）",
+  E: "E（超専門）"
+};
+
+const ERAS = ["古代", "中世", "近世", "19世紀", "現代"];
+const RANKS = ["A", "B", "C", "D", "E"];
+
+let selectedMode = "basic";
+let selectedOrder = "era";
+let questions = [];
+let answers = [];
+let currentIndex = 0;
+let isTransitioning = false;
+let shareSummaryText = "";
+
+document.getElementById("basic-count").textContent =
+  PHILOSOPHERS.filter(p => p.rank === "A" || p.rank === "B").length + "問";
+document.getElementById("full-count").textContent =
+  PHILOSOPHERS.length + "問";
+
+function selectMode(mode) {
+  selectedMode = mode;
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.classList.toggle("selected", btn.dataset.mode === mode);
+  });
+}
+
+function selectOrder(order) {
+  selectedOrder = order;
+  document.querySelectorAll(".order-btn").forEach(btn => {
+    btn.classList.toggle("selected", btn.dataset.order === order);
+  });
+}
+
+function startQuiz() {
+  let list = selectedMode === "basic"
+    ? PHILOSOPHERS.filter(p => p.rank === "A" || p.rank === "B")
+    : [...PHILOSOPHERS];
+
+  if (selectedOrder === "rank") {
+    list.sort((a, b) => RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank));
+  } else if (selectedOrder === "random") {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
+
+  questions = list;
+  answers = new Array(questions.length).fill(null);
+  currentIndex = 0;
+  isTransitioning = false;
+
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentIndex];
+  const total = questions.length;
+
+  document.getElementById("progress-text").textContent = `${currentIndex + 1} / ${total}`;
+  document.getElementById("progress-bar").style.width = `${((currentIndex) / total) * 100}%`;
+  document.getElementById("prev-btn").disabled = currentIndex === 0;
+
+  document.getElementById("q-era").textContent = q.era;
+  document.getElementById("q-rank").textContent = RANK_LABELS[q.rank];
+  document.getElementById("q-name").textContent = q.name;
+  document.getElementById("q-orig").textContent = `${q.orig}（${q.years}）`;
+
+  document.querySelectorAll(".choice-btn").forEach(btn => btn.classList.remove("flash"));
+}
+
+function answer(pt, btnEl) {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  if (btnEl) btnEl.classList.add("flash");
+  answers[currentIndex] = pt;
+
+  setTimeout(() => {
+    currentIndex++;
+    isTransitioning = false;
+    if (currentIndex < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 110);
+}
+
+function prevQuestion() {
+  if (currentIndex > 0 && !isTransitioning) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function resetToStart() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+}
+
+function getJudgment(pct, mode) {
+  if (mode === "basic") {
+    if (pct >= 85) return {
+      title: "S判定：哲学史マスター（院試無双レベル）",
+      comment: "A・Bランクの重要哲学者の主著・概念まで完全に掌握しています。院試の西洋哲学史・基礎論述で極めて高いアドバンテージを持っています。次はC〜Eランクを含む「完全版」で専門領域の深度を測りましょう。"
+    };
+    if (pct >= 65) return {
+      title: "A判定：院試合格圏",
+      comment: "哲学史の背骨となる主要思想家の大部分を説明できる水準です。1点（名前だけ）に留まった人物の主著とキーワードを復習リストで押さえれば盤石です。"
+    };
+    if (pct >= 40) return {
+      title: "B判定：基礎確立・発展途上",
+      comment: "主要な哲学者の輪郭は掴めています。まずはA（超頻出）ランクの達成率を80%以上に引き上げることが最優先の課題です。"
+    };
+    return {
+      title: "C判定：哲学史の入り口",
+      comment: "まずはソクラテス・プラトン・アリストテレス、デカルト・カント・ヘーゲルなどAランクの代表作と中心概念を時代順に整理すると一気に視界が開けます。"
+    };
+  } else {
+    if (pct >= 80) return {
+      title: "S判定：研究者・教員水準",
+      comment: "A〜Eランクの超専門領域に至るまで驚異的な網羅度と深度です。古代末期・スコラ学・近世マイナー学派・現代分析／大陸の最前線まで見通せています。"
+    };
+    if (pct >= 60) return {
+      title: "A判定：難関大学院 合格水準",
+      comment: "基礎から応用・専門領域まで高い水準でカバーしています。院試の選択問題や原典和訳・専門論述にも十分対応できる実力です。"
+    };
+    if (pct >= 40) return {
+      title: "B判定：哲学専攻レベル",
+      comment: "A・Bランクの基礎は十分に身についており、C・Dランクの専門的な思想家にも手が届いています。自分の専門時代以外の弱点時代を補強しましょう。"
+    };
+    if (pct >= 20) return {
+      title: "C判定：基礎習得フェーズ",
+      comment: "全体像を掴み始めた段階です。まずはA・Bランク（81名）の用語説明を完璧にすることに集中すると効率的に伸びます。"
+    };
+    return {
+      title: "D判定：初学者レベル",
+      comment: "216名は専門研究者でも全網羅が難しいボリュームです。まずは「基礎編（81問）」でA・Bランクから固めていくのがおすすめです。"
+    };
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  const maxScore = questions.length * 3;
+  const totalScore = answers.reduce((sum, v) => sum + (v || 0), 0);
+  const pct = ((totalScore / maxScore) * 100).toFixed(1);
+
+  const courseLabel = selectedMode === "basic"
+    ? `基礎編（A・Bランク全${questions.length}名）`
+    : `完全版（A〜Eランク全${questions.length}名）`;
+
+  const judge = getJudgment(parseFloat(pct), selectedMode);
+
+  document.getElementById("res-course").textContent = `${courseLabel} 診断結果`;
+  document.getElementById("res-title").textContent = judge.title;
+  document.getElementById("res-score").innerHTML = `${totalScore} <span>/ ${maxScore} 点（${pct}%）</span>`;
+  document.getElementById("res-comment").textContent = judge.comment;
+
+  // Era breakdown
+  const eraStats = ERAS.map(era => {
+    let score = 0, max = 0;
+    questions.forEach((q, i) => {
+      if (q.era === era) {
+        score += answers[i];
+        max += 3;
+      }
+    });
+    return { label: era, score, max, pct: max ? (score / max) * 100 : 0 };
+  });
+  renderBars("era-bars", eraStats);
+
+  // Rank breakdown
+  const activeRanks = selectedMode === "basic" ? ["A", "B"] : RANKS;
+  const rankStats = activeRanks.map(r => {
+    let score = 0, max = 0;
+    questions.forEach((q, i) => {
+      if (q.rank === r) {
+        score += answers[i];
+        max += 3;
+      }
+    });
+    return { label: RANK_LABELS[r], score, max, pct: max ? (score / max) * 100 : 0 };
+  });
+  renderBars("rank-bars", rankStats);
+
+  // Share text
+  const eraLine = eraStats.map(s => `${s.label}:${Math.round(s.pct)}%`).join(" / ");
+  shareSummaryText = `【西洋哲学史 知識度診断】${courseLabel}\n総合：${totalScore}/${maxScore}点（${pct}%）\n判定：${judge.title}\n時代別：${eraLine}`;
+
+  // Reset filter & render review
+  document.querySelectorAll(".filter-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
+  renderReview("all");
+}
+
+function renderBars(containerId, stats) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = stats.map(s => {
+    const p = s.pct.toFixed(1);
+    const cls = s.pct >= 70 ? "high" : (s.pct < 35 ? "low" : "");
+    return `
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>${s.label}</span>
+          <span>${s.score} / ${s.max} 点（${p}%）</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill ${cls}" style="width: ${p}%"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReview(filterVal) {
+  const ansLabels = ["知らない (0点)", "名前だけ (1点)", "説明できる (2点)", "深く知っている (3点)"];
+  const container = document.getElementById("review-list");
+
+  const items = questions
+    .map((q, i) => ({ ...q, ans: answers[i] }))
+    .filter(item => filterVal === "all" || item.ans === filterVal);
+
+  if (items.length === 0) {
+    container.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);text-align:center;padding:20px 0;">該当する哲学者はいません。</p>`;
+    return;
+  }
+
+  container.innerHTML = items.map(item => `
+    <div class="review-item">
+      <div class="review-top">
+        <div>
+          <span class="review-name">${item.name}</span>
+          <span class="review-orig">${item.era}・${item.rank}ランク ｜ ${item.orig}（${item.years}）</span>
+        </div>
+        <span class="ans-pill ans-${item.ans}">${ansLabels[item.ans]}</span>
+      </div>
+      <div class="review-detail">
+        <div><strong>主著：</strong>${item.works}</div>
+        <div><strong>概念：</strong>${item.concepts}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterReview(val, tabEl) {
+  document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+  tabEl.classList.add("active");
+  renderReview(val);
+}
+
+function copyResult() {
+  navigator.clipboard.writeText(shareSummaryText).then(() => {
+    const btn = document.getElementById("copy-btn");
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = "結果をコピーする"; }, 2000);
+  });
+}
+
+// Keyboard shortcuts for desktop
+document.addEventListener("keydown", e => {
+  if (document.getElementById("quiz-screen").classList.contains("hidden")) return;
+  if (e.key === "1") answer(0, document.querySelector('.choice-btn[data-pt="0"]'));
+  if (e.key === "2") answer(1, document.querySelector('.choice-btn[data-pt="1"]'));
+  if (e.key === "3") answer(2, document.querySelector('.choice-btn[data-pt="2"]'));
+  if (e.key === "4") answer(3, document.querySelector('.choice-btn[data-pt="3"]'));
+  if (e.key === "Backspace") prevQuestion();
+});
+</script>
+</body>
+</html>
