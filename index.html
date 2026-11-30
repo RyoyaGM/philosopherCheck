@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>西洋哲学史 知識度診断テスト（全216名）</title>
+<title>西洋哲学史 知識度診断テスト v2（全216名）</title>
 <style>
   :root {
-    --bg: #f6f7f9;
+    --bg: #f4f6f9;
     --card: #ffffff;
     --primary: #1e293b;
     --primary-light: #334155;
@@ -16,8 +16,8 @@
     --text: #0f172a;
     --text-muted: #64748b;
     --c0: #94a3b8;
-    --c1: #3b82f6;
-    --c2: #10b981;
+    --c1: #2563eb;
+    --c2: #059669;
     --c3: #d97706;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,30 +33,30 @@
   }
   .container {
     width: 100%;
-    max-width: 720px;
-    padding: 20px 16px 48px;
+    max-width: 740px;
+    padding: 18px 14px 56px;
   }
   header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   header h1 {
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-size: 1.35rem;
+    font-weight: 800;
     color: var(--primary);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
   header p {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
-    margin-top: 4px;
+    margin-top: 3px;
   }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px 20px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    border-radius: 16px;
+    padding: 22px 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   }
   .hidden { display: none !important; }
 
@@ -64,7 +64,7 @@
   .section-label {
     font-size: 0.85rem;
     font-weight: 700;
-    color: var(--primary-light);
+    color: var(--primary);
     margin-bottom: 10px;
     display: block;
   }
@@ -72,7 +72,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
   @media (max-width: 520px) {
     .mode-grid { grid-template-columns: 1fr; }
@@ -81,7 +81,7 @@
     border: 2px solid var(--border);
     background: #fff;
     border-radius: 12px;
-    padding: 16px;
+    padding: 15px;
     text-align: left;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -92,22 +92,22 @@
     background: #f8fafc;
   }
   .mode-title {
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-size: 1.02rem;
+    font-weight: 800;
     color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
   .mode-badge {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     background: var(--primary);
     color: #fff;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 99px;
   }
   .mode-desc {
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     color: var(--text-muted);
     margin-top: 6px;
   }
@@ -115,7 +115,7 @@
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .order-btn {
     flex: 1;
@@ -123,9 +123,9 @@
     padding: 10px 12px;
     border: 1.5px solid var(--border);
     background: #fff;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 700;
     color: var(--primary-light);
     cursor: pointer;
     transition: all 0.15s;
@@ -138,19 +138,26 @@
   .scoring-guide {
     background: #f8fafc;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 14px 16px;
-    font-size: 0.82rem;
-    margin-bottom: 24px;
+    font-size: 0.81rem;
+    margin-bottom: 22px;
   }
   .scoring-guide ul {
     list-style: none;
-    margin-top: 6px;
+    margin-top: 8px;
   }
   .scoring-guide li {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     color: var(--primary-light);
+    padding-left: 10px;
+    border-left: 3px solid var(--border);
   }
+  .scoring-guide li.g0 { border-color: var(--c0); }
+  .scoring-guide li.g1 { border-color: var(--c1); }
+  .scoring-guide li.g2 { border-color: var(--c2); }
+  .scoring-guide li.g3 { border-color: var(--c3); }
+
   .primary-btn {
     width: 100%;
     padding: 15px;
@@ -166,32 +173,31 @@
   .primary-btn:hover { background: var(--primary-light); }
 
   /* Quiz Screen */
-  .quiz-header {
+  .quiz-top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--primary-light);
   }
-  .nav-btns { display: flex; gap: 8px; }
   .small-btn {
-    padding: 5px 10px;
-    font-size: 0.78rem;
+    padding: 4px 10px;
+    font-size: 0.76rem;
     border: 1px solid var(--border);
     background: #fff;
     border-radius: 6px;
-    color: var(--primary-light);
+    color: var(--text-muted);
     cursor: pointer;
   }
-  .small-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .progress-wrap {
     width: 100%;
     height: 6px;
     background: #e2e8f0;
     border-radius: 99px;
     overflow: hidden;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
   }
   .progress-bar {
     height: 100%;
@@ -199,14 +205,69 @@
     width: 0%;
     transition: width 0.2s ease;
   }
+
+  /* Live Dashboard (Radar + Metrics) */
+  .live-dashboard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .radar-box {
+    flex-shrink: 0;
+    width: 146px;
+    height: 136px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .live-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.78rem;
+  }
+  .live-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+  .live-val {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 0.84rem;
+  }
+  @media (max-width: 440px) {
+    .live-dashboard { padding: 8px 10px; gap: 8px; }
+    .radar-box { width: 128px; height: 120px; }
+  }
+
+  /* Question Area */
   .q-meta {
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
   .tag {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 6px;
@@ -219,35 +280,53 @@
   }
   .q-body {
     text-align: center;
-    padding: 12px 0 24px;
-    min-height: 125px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    padding: 6px 0 14px;
   }
   .q-name {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
     font-weight: 800;
     color: var(--text);
-    line-height: 1.3;
+    line-height: 1.25;
   }
   .q-sub {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     color: var(--text-muted);
-    margin-top: 6px;
+    margin-top: 4px;
     font-family: Georgia, "Times New Roman", serif;
   }
+  .q-criteria-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    text-align: left;
+    font-size: 0.81rem;
+  }
+  .q-criteria-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #92400e;
+    margin-bottom: 3px;
+    display: block;
+  }
+  .q-criteria-line {
+    color: #451a03;
+    margin-bottom: 2px;
+  }
+
+  /* Choices */
   .choices {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .choice-btn {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     width: 100%;
-    padding: 14px 16px;
+    padding: 12px 14px;
     border: 1.5px solid var(--border);
     background: #fff;
     border-radius: 10px;
@@ -269,22 +348,47 @@
   .choice-btn.flash .choice-desc,
   .choice-btn.flash .pt-badge { color: #e2e8f0; border-color: #64748b; }
   .pt-badge {
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.74rem;
+    font-weight: 800;
     padding: 3px 8px;
     border-radius: 6px;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+    color: var(--primary-light);
     white-space: nowrap;
   }
   .choice-text { flex: 1; }
-  .choice-main { font-size: 0.96rem; font-weight: 700; display: block; }
-  .choice-desc { font-size: 0.78rem; color: var(--text-muted); display: block; }
+  .choice-main { font-size: 0.94rem; font-weight: 800; display: block; }
+  .choice-desc { font-size: 0.77rem; color: var(--text-muted); display: block; line-height: 1.4; }
+
+  /* Large Undo Button */
+  .undo-bar {
+    margin-top: 14px;
+  }
+  .undo-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px dashed #cbd5e1;
+    background: #f8fafc;
+    color: var(--primary-light);
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .undo-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f1f5f9;
+  }
+  .undo-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
   .key-hint {
     text-align: center;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--text-muted);
-    margin-top: 14px;
+    margin-top: 10px;
   }
   @media (max-width: 600px) { .key-hint { display: none; } }
 
@@ -301,64 +405,121 @@
     color: var(--text-muted);
   }
   .result-rank-title {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
     font-weight: 800;
     color: var(--accent);
-    margin: 6px 0;
+    margin: 6px 0 12px;
+    line-height: 1.35;
   }
-  .result-score {
-    font-size: 2.1rem;
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 480px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+  }
+  .metric-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+  }
+  .metric-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .metric-val {
+    font-size: 1.25rem;
     font-weight: 800;
     color: var(--primary);
+    display: block;
+    margin: 2px 0;
   }
-  .result-score span {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-muted);
+  .metric-sub {
+    font-size: 0.74rem;
+    color: var(--primary-light);
   }
   .result-comment {
-    font-size: 0.88rem;
-    color: var(--primary-light);
-    margin-top: 10px;
+    font-size: 0.86rem;
+    color: var(--text);
     background: #f8fafc;
-    padding: 12px 14px;
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
     border-radius: 8px;
     text-align: left;
+    line-height: 1.7;
   }
+  .result-comment p { margin-bottom: 8px; }
+  .result-comment p:last-child { margin-bottom: 0; }
+
+  .result-radar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 22px;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .legend-row {
+    display: flex;
+    gap: 16px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
   .breakdown-section {
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .breakdown-section h3 {
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 0.94rem;
+    font-weight: 800;
     color: var(--primary);
     margin-bottom: 12px;
   }
   .bar-row {
-    margin-bottom: 10px;
+    margin-bottom: 11px;
   }
   .bar-label {
     display: flex;
     justify-content: space-between;
-    font-size: 0.83rem;
-    font-weight: 600;
+    font-size: 0.82rem;
+    font-weight: 700;
     margin-bottom: 4px;
   }
+  .bar-sub {
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+  }
   .bar-track {
+    position: relative;
     width: 100%;
     height: 10px;
     background: #e2e8f0;
     border-radius: 99px;
     overflow: hidden;
   }
-  .bar-fill {
+  .bar-fill-breadth {
+    position: absolute;
+    top: 0; left: 0;
     height: 100%;
-    background: var(--primary);
+    background: #93c5fd;
     border-radius: 99px;
-    transition: width 0.5s ease;
   }
-  .bar-fill.high { background: #059669; }
-  .bar-fill.low { background: #d97706; }
+  .bar-fill-depth {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: #059669;
+    border-radius: 99px;
+  }
 
   .action-row {
     display: grid;
@@ -367,7 +528,7 @@
     margin-bottom: 28px;
   }
   .secondary-btn {
-    padding: 12px;
+    padding: 13px;
     border: 1.5px solid var(--primary);
     background: #fff;
     color: var(--primary);
@@ -395,13 +556,13 @@
   }
   .filter-tab {
     padding: 5px 10px;
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     border: 1px solid var(--border);
     background: #fff;
     border-radius: 99px;
     cursor: pointer;
     color: var(--primary-light);
-    font-weight: 600;
+    font-weight: 700;
   }
   .filter-tab.active {
     background: var(--primary);
@@ -422,11 +583,11 @@
     gap: 8px;
   }
   .review-name {
-    font-weight: 700;
-    font-size: 0.98rem;
+    font-weight: 800;
+    font-size: 0.96rem;
   }
   .review-orig {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     color: var(--text-muted);
     display: block;
   }
@@ -446,7 +607,7 @@
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px dashed var(--border);
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     color: var(--primary-light);
   }
   .review-detail div { margin-bottom: 2px; }
@@ -457,7 +618,7 @@
 <div class="container">
   <header>
     <h1>西洋哲学史 知識度診断テスト</h1>
-    <p>院試出題頻度基準（A〜Eランク）対応・全216名データベース</p>
+    <p>院試出題頻度基準（A〜Eランク）対応・広さ×深さ 2軸分析モデル</p>
   </header>
 
   <!-- START SCREEN -->
@@ -470,7 +631,7 @@
       </button>
       <button type="button" class="mode-btn" data-mode="full" onclick="selectMode('full')">
         <div class="mode-title">完全版 <span class="mode-badge" id="full-count">216問</span></div>
-        <div class="mode-desc">A〜E（超専門）ランクまで全網羅。院試・専門レベルの到達度を精密測定</div>
+        <div class="mode-desc">A〜E（超専門）ランクまで全網羅。知識の「広さ」と「深さ」を精密測定</div>
       </button>
     </div>
 
@@ -482,12 +643,12 @@
     </div>
 
     <div class="scoring-guide">
-      <strong>採点基準（1問 0〜3点 / タップで即次の問題へ進みます）</strong>
+      <strong>判定基準（出題時に表示される「主著・主要概念」を目安に選択）</strong>
       <ul>
-        <li><strong>0点：知らない</strong> — 初見・まったく記憶にない</li>
-        <li><strong>1点：名前は聞いたことがある</strong> — 時代や学派の雰囲気はなんとなくわかる</li>
-        <li><strong>2点：主著・主要概念を説明できる</strong> — 用語説明ができる（院試の標準レベル）</li>
-        <li><strong>3点：原典や議論の文脈まで深く知っている</strong> — 専門的な論述ができる（応用・研究レベル）</li>
+        <li class="g0"><strong>0点：知らない・初見</strong> — 名前を見ても時代や学派が浮かばない</li>
+        <li class="g1"><strong>1点：時代・学派・立ち位置がわかる</strong> — どの時代や学派に属し、思想史のどの流れにいるか把握している</li>
+        <li class="g2"><strong>2点：主著・主要概念を説明できる</strong> — 表示された主著やキーワードの意味を他人に説明できる（院試の用語説明レベル）</li>
+        <li class="g3"><strong>3点：議論の文脈・影響関係まで語れる</strong> — 著作の具体的な論証や、他の哲学者との対立・継承関係まで論述できる（院試論述・専門レベル）</li>
       </ul>
     </div>
 
@@ -496,15 +657,33 @@
 
   <!-- QUIZ SCREEN -->
   <div id="quiz-screen" class="card hidden">
-    <div class="quiz-header">
+    <div class="quiz-top-bar">
       <span id="progress-text">1 / 81</span>
-      <div class="nav-btns">
-        <button type="button" class="small-btn" id="prev-btn" onclick="prevQuestion()" disabled>← 1つ戻る</button>
-        <button type="button" class="small-btn" onclick="resetToStart()">最初に戻る</button>
-      </div>
+      <button type="button" class="small-btn" onclick="resetToStart()">最初に戻る</button>
     </div>
     <div class="progress-wrap">
       <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- REALTIME LIVE RADAR CHART -->
+    <div class="live-dashboard">
+      <div class="radar-box">
+        <svg id="live-radar" viewBox="0 0 200 190" width="100%" height="100%"></svg>
+      </div>
+      <div class="live-stats">
+        <div class="live-stat-row">
+          <span><span class="live-dot" style="background:#3b82f6;"></span>広さ（1点以上）</span>
+          <span class="live-val" id="live-breadth">0名 (0%)</span>
+        </div>
+        <div class="live-stat-row">
+          <span><span class="live-dot" style="background:#059669;"></span>深さ（2点以上）</span>
+          <span class="live-val" id="live-depth">0名 (0%)</span>
+        </div>
+        <div class="live-stat-row">
+          <span><span class="live-dot" style="background:#d97706;"></span>専門論述（3点）</span>
+          <span class="live-val" id="live-expert">0名</span>
+        </div>
+      </div>
     </div>
 
     <div class="q-meta">
@@ -517,55 +696,91 @@
       <div class="q-sub" id="q-orig">Σωκράτης（前469-前399）</div>
     </div>
 
+    <div class="q-criteria-box">
+      <span class="q-criteria-label">▼ 説明判定の目安（これらを噛み砕いて説明できれば 2点以上）</span>
+      <div class="q-criteria-line"><strong>主著：</strong><span id="q-works"></span></div>
+      <div class="q-criteria-line"><strong>概念：</strong><span id="q-concepts"></span></div>
+    </div>
+
     <div class="choices" id="choices">
       <button type="button" class="choice-btn" data-pt="0" onclick="answer(0, this)">
         <span class="pt-badge">0点</span>
         <div class="choice-text">
-          <span class="choice-main">知らない</span>
-          <span class="choice-desc">初見・まったく記憶にない</span>
+          <span class="choice-main">知らない・初見</span>
+          <span class="choice-desc">名前を見ても時代や学派が思い浮かばない</span>
         </div>
       </button>
       <button type="button" class="choice-btn" data-pt="1" onclick="answer(1, this)">
         <span class="pt-badge">1点</span>
         <div class="choice-text">
-          <span class="choice-main">名前は聞いたことがある</span>
-          <span class="choice-desc">時代や学派の雰囲気はなんとなくわかる</span>
+          <span class="choice-main">時代・学派・立ち位置がわかる</span>
+          <span class="choice-desc">どの時代や学派に属し、どんな文脈の人物かは把握している</span>
         </div>
       </button>
       <button type="button" class="choice-btn" data-pt="2" onclick="answer(2, this)">
         <span class="pt-badge">2点</span>
         <div class="choice-text">
           <span class="choice-main">主著・主要概念を説明できる</span>
-          <span class="choice-desc">用語説明ができる（院試の標準レベル）</span>
+          <span class="choice-desc">上の主著やキーワードの意味を他人に説明できる（用語説明レベル）</span>
         </div>
       </button>
       <button type="button" class="choice-btn" data-pt="3" onclick="answer(3, this)">
         <span class="pt-badge">3点</span>
         <div class="choice-text">
-          <span class="choice-main">原典や議論の文脈まで深く知っている</span>
-          <span class="choice-desc">専門的な論述ができる（応用・研究レベル）</span>
+          <span class="choice-main">議論の文脈・影響関係まで語れる</span>
+          <span class="choice-desc">具体的な論証や、他者との対立・継承関係まで踏み込んで論述できる</span>
         </div>
       </button>
     </div>
-    <div class="key-hint">PC操作：数字キー [1]〜[4] で回答 / [Backspace] で1つ戻る</div>
+
+    <div class="undo-bar">
+      <button type="button" class="undo-btn" id="prev-btn" onclick="prevQuestion()" disabled>← 1つ前の問題に戻って修正する</button>
+    </div>
+    <div class="key-hint">PC操作：数字キー [1]〜[4] で回答 / [Backspace] で1つ戻って修正</div>
   </div>
 
   <!-- RESULT SCREEN -->
   <div id="result-screen" class="card hidden">
     <div class="result-hero">
-      <div class="result-course" id="res-course">基礎編（A・Bランク全81名）診断結果</div>
-      <div class="result-rank-title" id="res-title">院試合格圏</div>
-      <div class="result-score" id="res-score">180 <span>/ 243 点（74.1%）</span></div>
+      <div class="result-course" id="res-course">完全版（A〜Eランク全216名）診断結果</div>
+      <div class="result-rank-title" id="res-title">A+判定：博覧強記の哲学史マップ掌握者</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">知識の広さ（1点以上）</span>
+          <span class="metric-val" id="res-breadth-pct">95.8%</span>
+          <span class="metric-sub" id="res-breadth-sub">207 / 216 名を把握</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">知識の深さ（2点以上）</span>
+          <span class="metric-val" id="res-depth-pct">19.9%</span>
+          <span class="metric-sub" id="res-depth-sub">43名説明可（うち3点: 0名）</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">総合スコア</span>
+          <span class="metric-val" id="res-total-score">250点</span>
+          <span class="metric-sub" id="res-total-sub">/ 648点満点（38.6%）</span>
+        </div>
+      </div>
+
       <div class="result-comment" id="res-comment"></div>
     </div>
 
+    <div class="result-radar-wrap">
+      <svg id="result-radar" viewBox="0 0 220 200" width="220" height="200"></svg>
+      <div class="legend-row">
+        <span><span class="live-dot" style="background:#3b82f6;"></span>知識の広さ（認知率）</span>
+        <span><span class="live-dot" style="background:#059669;"></span>知識の深さ（説明・論述率）</span>
+      </div>
+    </div>
+
     <div class="breakdown-section">
-      <h3>時代別 達成度</h3>
+      <h3>時代別 バランス（水色：広さ ／ 緑色：深さ）</h3>
       <div id="era-bars"></div>
     </div>
 
     <div class="breakdown-section">
-      <h3>院試出題ランク別 達成度</h3>
+      <h3>院試出題ランク別 到達度（水色：広さ ／ 緑色：深さ）</h3>
       <div id="rank-bars"></div>
     </div>
 
@@ -575,14 +790,14 @@
     </div>
 
     <div class="review-header">
-      <h3>回答一覧・主要著作＆概念リスト</h3>
+      <h3>回答一覧・復習リスト</h3>
     </div>
     <div class="filter-tabs" id="filter-tabs">
       <button type="button" class="filter-tab active" onclick="filterReview('all', this)">すべて</button>
       <button type="button" class="filter-tab" onclick="filterReview(0, this)">知らない (0点)</button>
-      <button type="button" class="filter-tab" onclick="filterReview(1, this)">名前だけ (1点)</button>
+      <button type="button" class="filter-tab" onclick="filterReview(1, this)">位置づけ把握 (1点)</button>
       <button type="button" class="filter-tab" onclick="filterReview(2, this)">説明できる (2点)</button>
-      <button type="button" class="filter-tab" onclick="filterReview(3, this)">深く知っている (3点)</button>
+      <button type="button" class="filter-tab" onclick="filterReview(3, this)">文脈まで語れる (3点)</button>
     </div>
     <div id="review-list"></div>
   </div>
@@ -856,6 +1071,11 @@ let currentIndex = 0;
 let isTransitioning = false;
 let shareSummaryText = "";
 
+// Animation state for live radar
+let currentBreadthRates = [0, 0, 0, 0, 0];
+let currentDepthRates = [0, 0, 0, 0, 0];
+let radarAnimId = null;
+
 document.getElementById("basic-count").textContent =
   PHILOSOPHERS.filter(p => p.rank === "A" || p.rank === "B").length + "問";
 document.getElementById("full-count").textContent =
@@ -893,11 +1113,14 @@ function startQuiz() {
   answers = new Array(questions.length).fill(null);
   currentIndex = 0;
   isTransitioning = false;
+  currentBreadthRates = [0, 0, 0, 0, 0];
+  currentDepthRates = [0, 0, 0, 0, 0];
 
   document.getElementById("start-screen").classList.add("hidden");
   document.getElementById("result-screen").classList.add("hidden");
   document.getElementById("quiz-screen").classList.remove("hidden");
 
+  updateLiveDashboard(true);
   renderQuestion();
 }
 
@@ -906,13 +1129,25 @@ function renderQuestion() {
   const total = questions.length;
 
   document.getElementById("progress-text").textContent = `${currentIndex + 1} / ${total}`;
-  document.getElementById("progress-bar").style.width = `${((currentIndex) / total) * 100}%`;
-  document.getElementById("prev-btn").disabled = currentIndex === 0;
+  document.getElementById("progress-bar").style.width = `${(currentIndex / total) * 100}%`;
+
+  const prevBtn = document.getElementById("prev-btn");
+  if (currentIndex === 0) {
+    prevBtn.disabled = true;
+    prevBtn.textContent = "← 1つ前の問題に戻って修正する";
+  } else {
+    prevBtn.disabled = false;
+    const prevQ = questions[currentIndex - 1];
+    const prevA = answers[currentIndex - 1];
+    prevBtn.textContent = `← 1つ戻って修正（直前：${prevQ.name} → ${prevA}点）`;
+  }
 
   document.getElementById("q-era").textContent = q.era;
   document.getElementById("q-rank").textContent = RANK_LABELS[q.rank];
   document.getElementById("q-name").textContent = q.name;
   document.getElementById("q-orig").textContent = `${q.orig}（${q.years}）`;
+  document.getElementById("q-works").textContent = q.works;
+  document.getElementById("q-concepts").textContent = q.concepts;
 
   document.querySelectorAll(".choice-btn").forEach(btn => btn.classList.remove("flash"));
 }
@@ -923,6 +1158,7 @@ function answer(pt, btnEl) {
 
   if (btnEl) btnEl.classList.add("flash");
   answers[currentIndex] = pt;
+  updateLiveDashboard(false);
 
   setTimeout(() => {
     currentIndex++;
@@ -932,12 +1168,14 @@ function answer(pt, btnEl) {
     } else {
       showResult();
     }
-  }, 110);
+  }, 115);
 }
 
 function prevQuestion() {
   if (currentIndex > 0 && !isTransitioning) {
     currentIndex--;
+    answers[currentIndex] = null;
+    updateLiveDashboard(false);
     renderQuestion();
   }
 }
@@ -948,116 +1186,317 @@ function resetToStart() {
   document.getElementById("start-screen").classList.remove("hidden");
 }
 
-function getJudgment(pct, mode) {
-  if (mode === "basic") {
-    if (pct >= 85) return {
-      title: "S判定：哲学史マスター（院試無双レベル）",
-      comment: "A・Bランクの重要哲学者の主著・概念まで完全に掌握しています。院試の西洋哲学史・基礎論述で極めて高いアドバンテージを持っています。次はC〜Eランクを含む「完全版」で専門領域の深度を測りましょう。"
-    };
-    if (pct >= 65) return {
-      title: "A判定：院試合格圏",
-      comment: "哲学史の背骨となる主要思想家の大部分を説明できる水準です。1点（名前だけ）に留まった人物の主著とキーワードを復習リストで押さえれば盤石です。"
-    };
-    if (pct >= 40) return {
-      title: "B判定：基礎確立・発展途上",
-      comment: "主要な哲学者の輪郭は掴めています。まずはA（超頻出）ランクの達成率を80%以上に引き上げることが最優先の課題です。"
-    };
-    return {
-      title: "C判定：哲学史の入り口",
-      comment: "まずはソクラテス・プラトン・アリストテレス、デカルト・カント・ヘーゲルなどAランクの代表作と中心概念を時代順に整理すると一気に視界が開けます。"
-    };
-  } else {
-    if (pct >= 80) return {
-      title: "S判定：研究者・教員水準",
-      comment: "A〜Eランクの超専門領域に至るまで驚異的な網羅度と深度です。古代末期・スコラ学・近世マイナー学派・現代分析／大陸の最前線まで見通せています。"
-    };
-    if (pct >= 60) return {
-      title: "A判定：難関大学院 合格水準",
-      comment: "基礎から応用・専門領域まで高い水準でカバーしています。院試の選択問題や原典和訳・専門論述にも十分対応できる実力です。"
-    };
-    if (pct >= 40) return {
-      title: "B判定：哲学専攻レベル",
-      comment: "A・Bランクの基礎は十分に身についており、C・Dランクの専門的な思想家にも手が届いています。自分の専門時代以外の弱点時代を補強しましょう。"
-    };
-    if (pct >= 20) return {
-      title: "C判定：基礎習得フェーズ",
-      comment: "全体像を掴み始めた段階です。まずはA・Bランク（81名）の用語説明を完璧にすることに集中すると効率的に伸びます。"
-    };
-    return {
-      title: "D判定：初学者レベル",
-      comment: "216名は専門研究者でも全網羅が難しいボリュームです。まずは「基礎編（81問）」でA・Bランクから固めていくのがおすすめです。"
-    };
+// Radar Chart Renderer
+function buildRadarSVG(svgId, breadthRates, depthRates, sizeW, sizeH, radius) {
+  const svg = document.getElementById(svgId);
+  const cx = sizeW / 2;
+  const cy = sizeH / 2 + 4;
+
+  const getPoint = (idx, rate) => {
+    const angle = (-90 + idx * 72) * (Math.PI / 180);
+    const r = radius * rate;
+    return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+  };
+
+  let gridHTML = "";
+  [0.25, 0.5, 0.75, 1.0].forEach(level => {
+    const pts = ERAS.map((_, i) => getPoint(i, level).join(",")).join(" ");
+    gridHTML += `<polygon points="${pts}" fill="none" stroke="#cbd5e1" stroke-width="0.8" />`;
+  });
+
+  let axisHTML = "";
+  let labelHTML = "";
+  ERAS.forEach((era, i) => {
+    const [x, y] = getPoint(i, 1.0);
+    axisHTML += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#cbd5e1" stroke-width="0.8" />`;
+    const [lx, ly] = getPoint(i, 1.24);
+    labelHTML += `<text x="${lx}" y="${ly}" font-size="10" font-weight="700" fill="#334155" text-anchor="middle" dominant-baseline="middle">${era}</text>`;
+  });
+
+  const bPts = breadthRates.map((r, i) => getPoint(i, r).join(",")).join(" ");
+  const dPts = depthRates.map((r, i) => getPoint(i, r).join(",")).join(" ");
+
+  const bDots = breadthRates.map((r, i) => {
+    const [x, y] = getPoint(i, r);
+    return `<circle cx="${x}" cy="${y}" r="2.5" fill="#2563eb" />`;
+  }).join("");
+
+  const dDots = depthRates.map((r, i) => {
+    const [x, y] = getPoint(i, r);
+    return `<circle cx="${x}" cy="${y}" r="2.5" fill="#059669" />`;
+  }).join("");
+
+  svg.innerHTML = `
+    ${gridHTML}
+    ${axisHTML}
+    <polygon points="${bPts}" fill="rgba(59, 130, 246, 0.22)" stroke="#2563eb" stroke-width="1.6" />
+    <polygon points="${dPts}" fill="rgba(5, 150, 105, 0.35)" stroke="#059669" stroke-width="1.8" />
+    ${bDots}
+    ${dDots}
+    ${labelHTML}
+  `;
+}
+
+function updateLiveDashboard(instant) {
+  let answeredCount = 0;
+  let breadthCount = 0;
+  let depthCount = 0;
+  let expertCount = 0;
+
+  answers.forEach(a => {
+    if (a !== null) {
+      answeredCount++;
+      if (a >= 1) breadthCount++;
+      if (a >= 2) depthCount++;
+      if (a === 3) expertCount++;
+    }
+  });
+
+  const bPct = answeredCount ? Math.round((breadthCount / answeredCount) * 100) : 0;
+  const dPct = answeredCount ? Math.round((depthCount / answeredCount) * 100) : 0;
+
+  document.getElementById("live-breadth").textContent = `${breadthCount}名 (${bPct}%)`;
+  document.getElementById("live-depth").textContent = `${depthCount}名 (${dPct}%)`;
+  document.getElementById("live-expert").textContent = `${expertCount}名`;
+
+  // Target rates per era (denominator = total questions in that era in current mode)
+  const targetB = ERAS.map(era => {
+    let totalInEra = 0, bInEra = 0;
+    questions.forEach((q, i) => {
+      if (q.era === era) {
+        totalInEra++;
+        if (answers[i] !== null && answers[i] >= 1) bInEra++;
+      }
+    });
+    return totalInEra ? bInEra / totalInEra : 0;
+  });
+
+  const targetD = ERAS.map(era => {
+    let totalInEra = 0, dInEra = 0;
+    questions.forEach((q, i) => {
+      if (q.era === era) {
+        totalInEra++;
+        if (answers[i] !== null && answers[i] >= 2) dInEra++;
+      }
+    });
+    return totalInEra ? dInEra / totalInEra : 0;
+  });
+
+  if (instant) {
+    currentBreadthRates = [...targetB];
+    currentDepthRates = [...targetD];
+    buildRadarSVG("live-radar", currentBreadthRates, currentDepthRates, 200, 190, 62);
+    return;
   }
+
+  if (radarAnimId) cancelAnimationFrame(radarAnimId);
+  const startB = [...currentBreadthRates];
+  const startD = [...currentDepthRates];
+  const startTime = performance.now();
+  const duration = 180;
+
+  function step(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    const ease = 1 - Math.pow(1 - t, 3);
+    for (let i = 0; i < 5; i++) {
+      currentBreadthRates[i] = startB[i] + (targetB[i] - startB[i]) * ease;
+      currentDepthRates[i] = startD[i] + (targetD[i] - startD[i]) * ease;
+    }
+    buildRadarSVG("live-radar", currentBreadthRates, currentDepthRates, 200, 190, 62);
+    if (t < 1) {
+      radarAnimId = requestAnimationFrame(step);
+    }
+  }
+  radarAnimId = requestAnimationFrame(step);
+}
+
+// Detailed Evaluation Logic (Breadth x Depth)
+function evaluateProfile(mode, stats) {
+  const { breadthPct, depthPct, expertCount, abDepthPct, deBreadthPct, strongestEra, deepestEra } = stats;
+
+  let rankTitle = "";
+  let mainComment = "";
+
+  if (mode === "full") {
+    if (breadthPct >= 85 && depthPct >= 60) {
+      rankTitle = "SS判定：哲学史の生き字引（研究者・教員水準）";
+      mainComment = `全216名のうち${breadthPct.toFixed(1)}%を把握し、さらに${depthPct.toFixed(1)}%の思想家について主著・概念まで説明できる驚異的な水準です。王道から超専門領域まで穴がなく、院試のみならず研究発表や論文執筆の土台が完全に出来上がっています。`;
+    } else if (depthPct >= 45 && abDepthPct >= 75) {
+      rankTitle = "S判定：難関院試無双・盤石の体系家";
+      mainComment = `院試の核となるA・Bランクの${abDepthPct.toFixed(1)}%を説明でき、全体としても高い説明力（深さ${depthPct.toFixed(1)}%）を備えています。用語説明・論述問題ともに極めて高い得点力を発揮できる状態です。`;
+    } else if (breadthPct >= 80 && depthPct < 45) {
+      rankTitle = "A+判定：博覧強記の哲学史マップ掌握者";
+      mainComment = `全216名のうち${breadthPct.toFixed(1)}%もの哲学者（D・Eランクの超専門枠でも${deBreadthPct.toFixed(1)}%）の時代や立ち位置を把握している、圧倒的な「知識の広さ」の持ち主です。西洋哲学史全体の見取り図が頭に入っているため、未知の文脈でも位置づけを見失いません。次のステップとして、1点（立ち位置把握）の人物のうちA・Bランクから優先的に「概念の説明（2点）」へ引き上げると、院試でも無双できる実力に化けます。`;
+    } else if (abDepthPct >= 60) {
+      rankTitle = "A判定：院試合格圏・王道マスター";
+      mainComment = `試験で最も問われるA・Bランクの${abDepthPct.toFixed(1)}%を自分の言葉で説明できており、非常に実践的な力がついています。基礎の背骨が太いため、今後は自分の研究テーマに近い時代（${deepestEra.label}など）のC〜Eランクを掘り下げていくと万全です。`;
+    } else if (expertCount >= 12 || (depthPct >= 25 && breadthPct < 65)) {
+      rankTitle = "B+判定：一点突破の専門家肌";
+      mainComment = `全体の網羅率（広さ${breadthPct.toFixed(1)}%）以上に、得意領域での深い理解（3点論述レベル：${expertCount}名）が光るタイプです。特定の時代や学派への造詣が深く、専門問題で強さを発揮します。一般教養的な哲学史問題での失点を防ぐため、手薄な時代のAランクをざっと復習しておくとバランスが整います。`;
+    } else if (breadthPct >= 45 || depthPct >= 20) {
+      rankTitle = "B判定：基礎確立・バランス成長期";
+      mainComment = `哲学史の主要な流れと代表的人物の輪郭を着実に掴めています。まずはA（超頻出）ランクの人物について、復習リストの「主要概念」を自分の言葉で説明できるように固めることで、一気にA判定へとステップアップできます。`;
+    } else if (breadthPct >= 20) {
+      rankTitle = "C判定：哲学史の探索者";
+      mainComment = `全体像を掴み始めた段階です。216名は専門課程でもボリュームが大きいため、まずは「基礎編（A・Bランク81名）」に絞って時代ごとの見取り図を作ると効率よく定着します。`;
+    } else {
+      rankTitle = "D判定：哲学の入り口";
+      mainComment = `これから哲学史の世界を広げていくフェーズです。まずはソクラテス・プラトン・アリストテレス、デカルト・カント・ヘーゲルといったAランクの巨人たちの代表作から触れてみるのがおすすめです。`;
+    }
+  } else {
+    // Basic Mode (81名)
+    if (depthPct >= 80) {
+      rankTitle = "S判定：基礎完全制覇（院試無双レベル）";
+      mainComment = `A・Bランク81名のうち${depthPct.toFixed(1)}%について主著・概念まで説明できる盤石の仕上がりです。西洋哲学史の基礎問題ではほぼ死角がありません。ぜひC〜Eランクを含む「完全版（216名）」にも挑戦し、専門領域の深度を測ってみてください。`;
+    } else if (depthPct >= 55) {
+      rankTitle = "A判定：院試合格圏・王道マスター";
+      mainComment = `哲学史の骨格となる重要思想家の過半数を説明できる水準です。1点（立ち位置把握）に留まった人物のキーワードを復習リストで確認するだけで、得点力がさらに安定します。`;
+    } else if (breadthPct >= 75) {
+      rankTitle = "B+判定：全体像把握・あと一歩で合格圏";
+      mainComment = `A・Bランクの${breadthPct.toFixed(1)}%の立ち位置を把握しており、哲学史の地図はすでに頭に入っています。あとは「名前と学派はわかる」状態を「主要概念を説明できる（2点）」状態へ引き上げるだけです。`;
+    } else if (depthPct >= 30 || breadthPct >= 45) {
+      rankTitle = "B判定：基礎確立・発展途上";
+      mainComment = `主要な哲学者の輪郭は掴めています。まずはA（超頻出）ランク36名の用語説明を完璧にすることに集中すると最も効率的に伸びます。`;
+    } else {
+      rankTitle = "C判定：哲学史の入り口";
+      mainComment = `まずはAランク（36名）の時代順リストを眺めながら、誰が誰の批判・継承者なのかという「つながり」を意識して整理すると一気に視界が開けます。`;
+    }
+  }
+
+  const eraAnalysis = `時代別に見ると、最も広く把握しているのは<strong>「${strongestEra.label}（認知率 ${strongestEra.breadthPct.toFixed(0)}%）</strong>、最も深く説明できるのは<strong>「${deepestEra.label}（説明率 ${deepestEra.depthPct.toFixed(0)}%）</strong>です。`;
+
+  return { rankTitle, mainComment, eraAnalysis };
 }
 
 function showResult() {
   document.getElementById("quiz-screen").classList.add("hidden");
   document.getElementById("result-screen").classList.remove("hidden");
 
-  const maxScore = questions.length * 3;
+  const totalQ = questions.length;
+  const maxScore = totalQ * 3;
   const totalScore = answers.reduce((sum, v) => sum + (v || 0), 0);
-  const pct = ((totalScore / maxScore) * 100).toFixed(1);
+  const scorePct = (totalScore / maxScore) * 100;
 
-  const courseLabel = selectedMode === "basic"
-    ? `基礎編（A・Bランク全${questions.length}名）`
-    : `完全版（A〜Eランク全${questions.length}名）`;
+  const breadthCount = answers.filter(v => v >= 1).length;
+  const depthCount = answers.filter(v => v >= 2).length;
+  const expertCount = answers.filter(v => v === 3).length;
 
-  const judge = getJudgment(parseFloat(pct), selectedMode);
+  const breadthPct = (breadthCount / totalQ) * 100;
+  const depthPct = (depthCount / totalQ) * 100;
 
-  document.getElementById("res-course").textContent = `${courseLabel} 診断結果`;
-  document.getElementById("res-title").textContent = judge.title;
-  document.getElementById("res-score").innerHTML = `${totalScore} <span>/ ${maxScore} 点（${pct}%）</span>`;
-  document.getElementById("res-comment").textContent = judge.comment;
-
-  // Era breakdown
+  // Era stats
   const eraStats = ERAS.map(era => {
-    let score = 0, max = 0;
+    let count = 0, b = 0, d = 0, score = 0;
     questions.forEach((q, i) => {
       if (q.era === era) {
+        count++;
         score += answers[i];
-        max += 3;
+        if (answers[i] >= 1) b++;
+        if (answers[i] >= 2) d++;
       }
     });
-    return { label: era, score, max, pct: max ? (score / max) * 100 : 0 };
+    return {
+      label: era,
+      count,
+      score,
+      max: count * 3,
+      breadthPct: count ? (b / count) * 100 : 0,
+      depthPct: count ? (d / count) * 100 : 0
+    };
   });
-  renderBars("era-bars", eraStats);
 
-  // Rank breakdown
+  // Rank stats
   const activeRanks = selectedMode === "basic" ? ["A", "B"] : RANKS;
   const rankStats = activeRanks.map(r => {
-    let score = 0, max = 0;
+    let count = 0, b = 0, d = 0, score = 0;
     questions.forEach((q, i) => {
       if (q.rank === r) {
+        count++;
         score += answers[i];
-        max += 3;
+        if (answers[i] >= 1) b++;
+        if (answers[i] >= 2) d++;
       }
     });
-    return { label: RANK_LABELS[r], score, max, pct: max ? (score / max) * 100 : 0 };
+    return {
+      rank: r,
+      label: RANK_LABELS[r],
+      count,
+      score,
+      max: count * 3,
+      breadthPct: count ? (b / count) * 100 : 0,
+      depthPct: count ? (d / count) * 100 : 0
+    };
   });
-  renderBars("rank-bars", rankStats);
+
+  // Sub-metrics for evaluation
+  const abItems = questions.map((q, i) => ({ q, a: answers[i] })).filter(x => x.q.rank === "A" || x.q.rank === "B");
+  const abDepthPct = abItems.length ? (abItems.filter(x => x.a >= 2).length / abItems.length) * 100 : 0;
+
+  const deItems = questions.map((q, i) => ({ q, a: answers[i] })).filter(x => x.q.rank === "D" || x.q.rank === "E");
+  const deBreadthPct = deItems.length ? (deItems.filter(x => x.a >= 1).length / deItems.length) * 100 : 0;
+
+  const strongestEra = [...eraStats].sort((a, b) => b.breadthPct - a.breadthPct)[0];
+  const deepestEra = [...eraStats].sort((a, b) => b.depthPct - a.depthPct)[0];
+
+  const evalRes = evaluateProfile(selectedMode, {
+    breadthPct, depthPct, expertCount, abDepthPct, deBreadthPct, strongestEra, deepestEra
+  });
+
+  const courseLabel = selectedMode === "basic"
+    ? `基礎編（A・Bランク全${totalQ}名）`
+    : `完全版（A〜Eランク全${totalQ}名）`;
+
+  document.getElementById("res-course").textContent = `${courseLabel} 診断結果`;
+  document.getElementById("res-title").textContent = evalRes.rankTitle;
+
+  document.getElementById("res-breadth-pct").textContent = `${breadthPct.toFixed(1)}%`;
+  document.getElementById("res-breadth-sub").textContent = `${breadthCount} / ${totalQ} 名を把握`;
+
+  document.getElementById("res-depth-pct").textContent = `${depthPct.toFixed(1)}%`;
+  document.getElementById("res-depth-sub").textContent = `${depthCount}名説明可（うち3点: ${expertCount}名）`;
+
+  document.getElementById("res-total-score").textContent = `${totalScore}点`;
+  document.getElementById("res-total-sub").textContent = `/ ${maxScore}点満点（${scorePct.toFixed(1)}%）`;
+
+  document.getElementById("res-comment").innerHTML = `
+    <p>${evalRes.mainComment}</p>
+    <p>${evalRes.eraAnalysis}</p>
+  `;
+
+  // Result Radar
+  buildRadarSVG(
+    "result-radar",
+    eraStats.map(s => s.breadthPct / 100),
+    eraStats.map(s => s.depthPct / 100),
+    220, 200, 68
+  );
+
+  renderDualBars("era-bars", eraStats);
+  renderDualBars("rank-bars", rankStats);
 
   // Share text
-  const eraLine = eraStats.map(s => `${s.label}:${Math.round(s.pct)}%`).join(" / ");
-  shareSummaryText = `【西洋哲学史 知識度診断】${courseLabel}\n総合：${totalScore}/${maxScore}点（${pct}%）\n判定：${judge.title}\n時代別：${eraLine}`;
+  const eraLine = eraStats.map(s => `${s.label}(広${Math.round(s.breadthPct)}%/深${Math.round(s.depthPct)}%)`).join(" ");
+  shareSummaryText = `【西洋哲学史 知識度診断】${courseLabel}\n判定：${evalRes.rankTitle}\n広さ(1点以上)：${breadthCount}/${totalQ}名(${breadthPct.toFixed(1)}%) ／ 深さ(2点以上)：${depthCount}/${totalQ}名(${depthPct.toFixed(1)}%)\n総合スコア：${totalScore}/${maxScore}点\n時代別：${eraLine}`;
 
   // Reset filter & render review
   document.querySelectorAll(".filter-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
   renderReview("all");
 }
 
-function renderBars(containerId, stats) {
+function renderDualBars(containerId, stats) {
   const container = document.getElementById(containerId);
   container.innerHTML = stats.map(s => {
-    const p = s.pct.toFixed(1);
-    const cls = s.pct >= 70 ? "high" : (s.pct < 35 ? "low" : "");
+    const bp = s.breadthPct.toFixed(1);
+    const dp = s.depthPct.toFixed(1);
     return `
       <div class="bar-row">
         <div class="bar-label">
           <span>${s.label}</span>
-          <span>${s.score} / ${s.max} 点（${p}%）</span>
+          <span class="bar-sub">広さ ${bp}% ／ 深さ ${dp}%（${s.score}/${s.max}点）</span>
         </div>
         <div class="bar-track">
-          <div class="bar-fill ${cls}" style="width: ${p}%"></div>
+          <div class="bar-fill-breadth" style="width: ${bp}%"></div>
+          <div class="bar-fill-depth" style="width: ${dp}%"></div>
         </div>
       </div>
     `;
@@ -1065,7 +1504,7 @@ function renderBars(containerId, stats) {
 }
 
 function renderReview(filterVal) {
-  const ansLabels = ["知らない (0点)", "名前だけ (1点)", "説明できる (2点)", "深く知っている (3点)"];
+  const ansLabels = ["知らない (0点)", "位置づけ把握 (1点)", "説明できる (2点)", "文脈まで語れる (3点)"];
   const container = document.getElementById("review-list");
 
   const items = questions
@@ -1073,7 +1512,7 @@ function renderReview(filterVal) {
     .filter(item => filterVal === "all" || item.ans === filterVal);
 
   if (items.length === 0) {
-    container.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);text-align:center;padding:20px 0;">該当する哲学者はいません。</p>`;
+    container.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);text-align:center;padding:20px 0;">該当する哲学者はいません。</p>`;
     return;
   }
 
@@ -1108,7 +1547,7 @@ function copyResult() {
   });
 }
 
-// Keyboard shortcuts for desktop
+// Keyboard shortcuts
 document.addEventListener("keydown", e => {
   if (document.getElementById("quiz-screen").classList.contains("hidden")) return;
   if (e.key === "1") answer(0, document.querySelector('.choice-btn[data-pt="0"]'));
